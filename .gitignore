@@ -1,0 +1,27 @@
+# OS & Python
+.DS_Store
+__pycache__/
+
+# Local tool caches & agent metadata
+/graft/
+/.summary-cache/
+/.creativity-research-v2/
+/.claude/
+/.ignore
+
+# Research corpus, summaries, and pipeline code
+/sections/
+/summaries/
+/summaries-v2/
+/creativity_summaries/
+/tests/
+/INDEX.md
+/PLAN.md
+/SUMMARY_WORKFLOW.md
+/summary_catalog.json
+/pilot_summaries.json
+
+# Synthesis, internal design docs, and showcase demos
+/synthesis/
+/docs/
+/showcase/
