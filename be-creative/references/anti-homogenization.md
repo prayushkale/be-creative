@@ -19,6 +19,7 @@ Before generating a single concept, explicitly name and forbid **all** prepotent
    - *Prestige Editorial Slop:* warm cream/vellum paper (`#F5F2EB` / `#F3F1EA`) + rounded dot-eyebrow pill (`● CATEGORY`) + hairline Swiss drafting grid + vermilion/terracotta/brass accents + Teenage Engineering / Dieter Rams nods + decorative city clocks / fake telemetry + `"No X. No Y. Just Z."` copy.
    - *Dark Console & Chalk-Cobalt Slop:* near-black ground (`#0B0D12`) with thin-bordered Canvas box + top-right toggle + 4-tab bottom bar; OR cool chalk-white + cobalt/chartreuse + asymmetric numbered ledger + dark slider lab recycled across unrelated sites.
    - *Standalone Headline Tell (Universal Ban):* Never spotlight one word of a display headline with an italic slant or accent color.
+   - *Earned-Exception Guardrail:* If explicit user brand guidelines require a dark ground, warm paper, or fixed brand colors, honor the user's constraints and break the inherited structural, spatial, and interaction defaults instead.
 3. **Structural Invariant Deletion:** List 4–5 invisible invariants of the category and explicitly delete or invert **at least two** before sketching.
 
 ---

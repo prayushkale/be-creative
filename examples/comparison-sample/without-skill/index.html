@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overprint Press — Risograph &amp; Letterpress Studio, Portland OR</title>
+  <style>
+    :root {
+      --paper: #f6f1e6;
+      --paper-alt: #ede5d4;
+      --paper-card: #fbf8f1;
+      --ink: #1a1917;
+      --ink-muted: #57524a;
+      --border: #cfc6b4;
+      --border-strong: #1a1917;
+
+      /* Authentic Risograph & Letterpress Spot Inks */
+      --riso-pink: #ff48b0;
+      --riso-blue: #0078bf;
+      --riso-yellow: #ffb511;
+      --riso-red: #f15060;
+      --riso-green: #00a95c;
+      --riso-teal: #00838a;
+      --riso-orange: #ff6c2f;
+      --riso-black: #1a1917;
+
+      --radius: 4px;
+      --shadow-hard: 4px 4px 0 #1a1917;
+      --shadow-soft: 0 12px 30px rgba(26, 25, 23, 0.08);
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(rgba(26, 25, 23, 0.045) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    img, svg, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography Utilities */
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--riso-pink);
+      display: inline-block;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.2vw, 4.4rem);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      background: var(--paper-card);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .btn:active {
+      transform: translate(0, 0);
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-primary:hover {
+      background: var(--riso-blue);
+      border-color: var(--ink);
+      color: #fff;
+    }
+
+    .btn-accent {
+      background: var(--riso-pink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .btn-accent:hover {
+      background: var(--riso-red);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.75rem;
+    }
+
+    /* Registration Strip */
+    .reg-bar {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 0;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .reg-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ink-chips-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ink-chips-mini span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 241, 230, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--riso-pink);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--paper-card);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 2px solid var(--ink);
+      background: var(--paper-card);
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .mobile-drawer nav a {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* Section Shell */
+    section {
+      padding: 76px 0;
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+
+    .section-header p {
+      max-width: 560px;
+      color: var(--ink-muted);
+      margin: 12px 0 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 56px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      margin: 20px 0 28px;
+      max-width: 520px;
+    }
+
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: 4px;
+      height: 14px;
+      background: rgba(255, 181, 17, 0.55);
+      z-index: -1;
+      mix-blend-mode: multiply;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .press-specs-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1.5px solid var(--border);
+    }
+
+    .spec-stat strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .spec-stat span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Hero Interactive Overprint Simulator */
+    .simulator-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      overflow: hidden;
+    }
+
+    .sim-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--paper-alt);
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sim-presets {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--paper-card);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .sim-stage-wrap {
+      padding: 20px;
+      background: #e9e1d0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .sim-paper-sheet {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4 / 5;
+      background: #faf5ea;
+      border: 1px solid #cbc1ae;
+      box-shadow: 0 10px 26px rgba(26, 25, 23, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sim-paper-sheet svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .crop-mark {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+    .crop-tl { top: 8px; left: 8px; border-top: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+    .crop-tr { top: 8px; right: 8px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+    .crop-bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); }
+    .crop-br { bottom: 8px; right: 8px; border-bottom: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); }
+
+    .sim-controls {
+      padding: 16px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .layer-toggles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .layer-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--paper);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      user-select: none;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .layer-toggle.off {
+      opacity: 0.45;
+      background: var(--paper-alt);
+      text-decoration: line-through;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(0,0,0,0.25);
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* Ink Lab Section */
+    .ink-lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .drum-rack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .drum-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      position: relative;
+    }
+
+    .drum-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .drum-card.selected-a {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .drum-card.selected-b {
+      outline: 3px dashed var(--riso-blue);
+      outline-offset: 2px;
+    }
+
+    .drum-swatch {
+      height: 54px;
+      border-radius: 2px;
+      border: 1.5px solid var(--ink);
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drum-swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.22) 1.2px, transparent 1.2px);
+      background-size: 6px 6px;
+    }
+
+    .drum-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .drum-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .drum-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 2px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .mixer-panel {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 22px;
+    }
+
+    .mixer-slot-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .slot-btn {
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .slot-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .slot-btn .slot-swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      border: 1px solid rgba(255,255,255,0.4);
+      vertical-align: middle;
+    }
+
+    .overprint-stage {
+      background: #faf6ec;
+      border: 1.5px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #halftoneCanvas {
+      width: 100%;
+      max-width: 380px;
+      height: 210px;
+      border: 1px solid var(--border);
+      background: #faf6ec;
+    }
+
+    .mix-readout {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .density-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Paper Stocks Section */
+    .paper-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .stock-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stock-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .stock-item:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .stock-item.active {
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 4px 4px 0 var(--riso-yellow);
+    }
+
+    .stock-item.active .stock-sub {
+      color: #d6cfc2;
+    }
+
+    .stock-chip {
+      width: 44px;
+      height: 44px;
+      border-radius: 3px;
+      border: 1.5px solid var(--ink);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
+    }
+
+    .stock-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stock-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .stock-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .stock-inspector {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .loupe-wrap {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #efe8d8;
+    }
+
+    #paperCanvas {
+      width: 100%;
+      height: 220px;
+    }
+
+    .loupe-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: rgba(26, 25, 23, 0.88);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 9px;
+      border-radius: 2px;
+    }
+
+    .stock-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .metric-box {
+      padding: 10px 12px;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .metric-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .metric-box strong {
+      font-size: 0.92rem;
+    }
+
+    .compat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+    }
+
+    .tag-riso { background: rgba(255, 72, 176, 0.16); }
+    .tag-letter { background: rgba(0, 120, 191, 0.14); }
+    .tag-eco { background: rgba(0, 169, 92, 0.15); }
+
+    /* Print Runs Gallery */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .runs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .run-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+
+    .run-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-hard);
+    }
+
+    .run-art {
+      aspect-ratio: 4 / 3;
+      background: #f3ecdc;
+      border-bottom: 2px solid var(--ink);
+      position: relative;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .run-art svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .run-method-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    .run-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .run-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .ink-dot-strip {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .ink-dot-strip span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.3);
+      display: inline-block;
+    }
+
+    /* Quote & Booking Section */
+    .quote-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .quote-builder {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .form-step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .option-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .option-card strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .option-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .option-card.selected {
+      border-color: var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ink-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ink-choice {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    .ink-choice.selected {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .field select,
+    .field input[type="text"],
+    .field input[type="email"],
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 0.92rem;
+    }
+
+    .qty-presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .finish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--paper);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .check-pill:has(input:checked) {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .slot-option {
+      padding: 10px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--paper);
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .slot-option strong {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 3px;
+    }
+
+    .slot-option.selected {
+      border-color: var(--ink);
+      background: rgba(255, 181, 17, 0.22);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Sticky Job Ticket Summary */
+    .ticket-card {
+      background: #fffcf5;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hard);
+      padding: 24px;
+      position: sticky;
+      top: 90px;
+    }
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .mini-proof {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 14px;
+      margin-bottom: 16px;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mini-proof-art {
+      width: 66px;
+      height: 82px;
+      border: 1px solid var(--ink);
+      background: #faf5ea;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ticket-lines {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .ticket-lines li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 8px;
+    }
+
+    .ticket-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .ticket-total .price {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .booking-confirm {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border: 2px solid var(--ink);
+      background: rgba(0, 169, 92, 0.14);
+      border-radius: var(--radius);
+    }
+
+    .booking-confirm.show {
+      display: block;
+    }
+
+    /* Studio Info & Footer */
+    .studio-band {
+      background: var(--paper-alt);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .info-card h3 {
+      font-family: var(--font-serif);
+      margin-bottom: 10px;
+    }
+
+    .info-card p, .info-card li {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .info-card ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 40px 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Modal for Separation Plates */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 25, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--paper-card);
+      border: 2px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .plate-card {
+      border: 1.5px solid var(--ink);
+      background: #faf5ea;
+      border-radius: 3px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .plate-card svg {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 6px;
+    }
+
+    .plate-card span {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .ink-lab-grid,
+      .paper-grid,
+      .quote-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .runs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ticket-card {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .press-specs-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+      }
+
+      .layer-toggles {
+        grid-template-columns: 1fr;
+      }
+
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+
+      .density-controls,
+      .field-grid-2,
+      .finish-grid,
+      .option-cards,
+      .slot-grid,
+      .runs-grid,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stock-metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .plates-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .reg-bar-inner {
+        font-size: 0.64rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Registration Status Strip -->
+  <div class="reg-bar">
+    <div class="container reg-bar-inner">
+      <span>SE INDUSTRIAL DISTRICT, PORTLAND OR &bull; RISO MZ1090 + VANDERCOOK SP-15</span>
+      <span class="ink-chips-mini" aria-label="Active soy ink drums">
+        ACTIVE DRUMS:
+        <span style="background:var(--riso-pink)" title="Fluorescent Pink"></span>
+        <span style="background:var(--riso-blue)" title="Riso Blue"></span>
+        <span style="background:var(--riso-yellow)" title="Sunflower Yellow"></span>
+        <span style="background:var(--riso-green)" title="Hunter Green"></span>
+        <span style="background:var(--riso-black)" title="Black"></span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Overprint Press Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="14" cy="18" r="10" fill="#ff48b0" style="mix-blend-mode:multiply" />
+          <circle cx="22" cy="18" r="10" fill="#0078bf" style="mix-blend-mode:multiply" />
+          <circle cx="18" cy="18" r="16" fill="none" stroke="#1a1917" stroke-width="1.5" />
+          <line x1="18" y1="0" x2="18" y2="36" stroke="#1a1917" stroke-width="1.2" />
+          <line x1="0" y1="18" x2="36" y2="18" stroke="#1a1917" stroke-width="1.2" />
+        </svg>
+        <div>
+          <span class="brand-title">Overprint Press</span>
+          <span class="brand-sub">Risograph &amp; Letterpress &bull; PDX</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#ink-lab">Ink Lab</a>
+        <a href="#paper-stocks">Paper Stocks</a>
+        <a href="#print-runs">Print Runs</a>
+        <a href="#quote-booking">Quote &amp; Book</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#quote-booking" class="btn btn-primary btn-sm">Estimate a Run</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="5" x2="17" y2="5" />
+            <line x1="3" y1="10" x2="17" y2="10" />
+            <line x1="3" y1="15" x2="17" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <nav>
+        <a href="#ink-lab">Ink Lab &amp; Drum Rack</a>
+        <a href="#paper-stocks">Paper Stocks</a>
+        <a href="#print-runs">Print Runs Archive</a>
+        <a href="#quote-booking">Quote &amp; Book Press Time</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Independent Print Shop &bull; Est. 2018 &bull; Portland, OR
+          </div>
+          <h1>
+            Soy Ink, Deep Impression, &amp; <span class="hero-highlight">Tactile Overprint.</span>
+          </h1>
+          <p class="hero-lead">
+            Overprint Press is a small-batch risograph and letterpress studio in Portland’s Central Eastside. We print artist zines, gig posters, packaging, and cotton stationery with luminous soy inks and crisp cylinder-press bite.
+          </p>
+          <div class="hero-ctas">
+            <a href="#quote-booking" class="btn btn-primary">Build a Quote &amp; Book</a>
+            <a href="#ink-lab" class="btn">Mix Ink Layers</a>
+          </div>
+          <div class="press-specs-row">
+            <div class="spec-stat">
+              <strong>14 Drums</strong>
+              <span>Soy-based Riso spot inks</span>
+            </div>
+            <div class="spec-stat">
+              <strong>5 Stocks</strong>
+              <span>Uncoated &amp; 100% cotton</span>
+            </div>
+            <div class="spec-stat">
+              <strong>50–2,500</strong>
+              <span>Fast local press runs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Overprint Proof Simulator -->
+        <div class="simulator-card" aria-label="Interactive Risograph Overprint Simulator">
+          <div class="sim-toolbar">
+            <span>LIVE PROOF &bull; MULTIPLY OVERPRINT</span>
+            <div class="sim-presets" role="group" aria-label="Artwork presets">
+              <button class="pill-btn active" data-preset="zine">Zine Fest</button>
+              <button class="pill-btn" data-preset="flora">Flora Study</button>
+              <button class="pill-btn" data-preset="jazz">Eastside Jazz</button>
+            </div>
+          </div>
+
+          <div class="sim-stage-wrap">
+            <div class="sim-paper-sheet">
+              <span class="crop-mark crop-tl"></span>
+              <span class="crop-mark crop-tr"></span>
+              <span class="crop-mark crop-bl"></span>
+              <span class="crop-mark crop-br"></span>
+              <svg id="heroProofSvg" viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive layered risograph poster">
+                <defs>
+                  <pattern id="grainDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="0.7" fill="#1a1917" opacity="0.06" />
+                  </pattern>
+                </defs>
+                <rect width="400" height="500" fill="#faf5ea" />
+                <rect width="400" height="500" fill="url(#grainDots)" />
+                <g id="layerYellow" style="mix-blend-mode:multiply"></g>
+                <g id="layerPink" style="mix-blend-mode:multiply"></g>
+                <g id="layerBlue" style="mix-blend-mode:multiply"></g>
+                <!-- Registration target marks at bottom -->
+                <g opacity="0.65" font-family="ui-monospace, monospace" font-size="9" fill="#1a1917">
+                  <text x="24" y="482">OVERPRINT PRESS PDX // 3-DRUM PROOF</text>
+                  <text x="308" y="482" id="offsetReadout">Δ 0.0, 0.0mm</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <div class="layer-toggles">
+              <button class="layer-toggle" id="togglePink" data-layer="pink" aria-pressed="true">
+                <span class="swatch-dot" style="background:var(--riso-pink)"></span>
+                <span>Fluo Pink</span>
+              </button>
+              <button class="layer-toggle" id="toggleBlue" data-layer="blue" aria-pressed="true">
+                <span class="swatch-dot" style="background:var(--riso-blue)"></span>
+                <span>Riso Blue</span>
+              </button>
+              <button class="layer-toggle" id="toggleYellow" data-layer="yellow" aria-pressed="true">
+                <span class="swatch-dot" style="background:var(--riso-yellow)"></span>
+                <span>Sunflower</span>
+              </button>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-field">
+                <label for="regX"><span>Drum Shift X</span><span id="regXVal">+2.0mm</span></label>
+                <input type="range" id="regX" min="-14" max="14" step="1" value="5" />
+              </div>
+              <div class="slider-field">
+                <label for="regY"><span>Drum Shift Y</span><span id="regYVal">-1.2mm</span></label>
+                <input type="range" id="regY" min="-14" max="14" step="1" value="-3" />
+              </div>
+              <button class="btn btn-sm" id="resetReg" title="Align registration drums">Align</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INK LAYERS & DRUM RACK -->
+    <section id="ink-lab">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-blue)"></span>01 / Ink Layers</div>
+            <h2>The Soy Ink Drum Rack &amp; Overprint Mixer</h2>
+            <p>
+              Risograph inks are semi-transparent rice-bran emulsions. Layering two drums creates a rich third hue right on the sheet. Pick any two drums below to preview halftone overprinting.
+            </p>
+          </div>
+          <div class="mono" style="font-size:0.78rem; color:var(--ink-muted)">
+            CLICK ANY DRUM TO ASSIGN TO LAYER A OR LAYER B
+          </div>
+        </div>
+
+        <div class="ink-lab-grid">
+          <div class="drum-rack" id="drumRack" aria-label="Studio Ink Drums"></div>
+
+          <div class="mixer-panel">
+            <div class="mixer-slot-tabs">
+              <button class="slot-btn active" id="slotBtnA" data-slot="A">
+                <span class="slot-swatch" id="slotSwatchA"></span>
+                <strong>LAYER A:</strong> <span id="slotLabelA">Fluorescent Pink</span>
+              </button>
+              <button class="slot-btn" id="slotBtnB" data-slot="B">
+                <span class="slot-swatch" id="slotSwatchB"></span>
+                <strong>LAYER B:</strong> <span id="slotLabelB">Riso Blue</span>
+              </button>
+            </div>
+
+            <div class="overprint-stage">
+              <canvas id="halftoneCanvas" width="380" height="210" aria-label="Procedural halftone overprint preview"></canvas>
+              <div class="mix-readout">
+                <span id="mixFormula">Fluo Pink (85%) × Riso Blue (80%)</span>
+                <strong id="mixResultName">→ Electric Violet Overprint</strong>
+              </div>
+            </div>
+
+            <div class="density-controls">
+              <div class="slider-field">
+                <label for="densityA"><span>Layer A Screen</span><span id="densityAVal">85%</span></label>
+                <input type="range" id="densityA" min="25" max="100" step="5" value="85" />
+              </div>
+              <div class="slider-field">
+                <label for="densityB"><span>Layer B Screen</span><span id="densityBVal">80%</span></label>
+                <input type="range" id="densityB" min="25" max="100" step="5" value="80" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAPER STOCKS EXPLORER -->
+    <section id="paper-stocks" style="background: var(--paper-alt);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-yellow)"></span>02 / Paper Stocks</div>
+            <h2>Uncoated &amp; Cotton House Papers</h2>
+            <p>
+              Risograph needs toothy uncoated sheets so soy ink absorbs cleanly without smudging; letterpress loves lofty cotton stocks that hold a crisp debossed impression. Inspect our five house stocks.
+            </p>
+          </div>
+        </div>
+
+        <div class="paper-grid">
+          <div class="stock-list" id="stockList" role="listbox" aria-label="House Paper Stocks"></div>
+
+          <div class="stock-inspector" id="stockInspector">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
+                <div>
+                  <div class="mono" style="font-size:0.72rem; color:var(--ink-muted);" id="inspMill">CRANE &amp; CO.</div>
+                  <h3 class="serif" style="font-size:1.55rem;" id="inspName">Lettra Pearl White</h3>
+                </div>
+                <span class="mono" style="font-size:0.78rem; padding:4px 9px; border:1.5px solid var(--ink); background:var(--paper);" id="inspWeight">110# / 300 GSM</span>
+              </div>
+
+              <div class="loupe-wrap">
+                <canvas id="paperCanvas" width="520" height="220" aria-label="Procedural paper fiber and impression preview"></canvas>
+                <div class="loupe-tag" id="inspLoupeTag">12× FIBER LOUPE &bull; HEAVY LETTERPRESS BITE</div>
+              </div>
+            </div>
+
+            <p id="inspDesc" style="margin:0; color:var(--ink-muted); font-size:0.95rem;"></p>
+
+            <div class="stock-metrics">
+              <div class="metric-box">
+                <span>Caliper / Feel</span>
+                <strong id="inspTexture">Fluffy Cotton</strong>
+              </div>
+              <div class="metric-box">
+                <span>Ink Absorption</span>
+                <strong id="inspAbsorb">Fast / Matte</strong>
+              </div>
+              <div class="metric-box">
+                <span>Price Tier</span>
+                <strong id="inspTier">$$$ Reserve</strong>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+              <div class="compat-tags" id="inspCompat"></div>
+              <button class="btn btn-sm" id="useStockBtn">Use in Quote &darr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINT RUNS ARCHIVE -->
+    <section id="print-runs">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-green)"></span>03 / Recent Print Runs</div>
+            <h2>Fresh Off the Drying Racks</h2>
+            <p>
+              Click any edition to inspect its color separation plates, ink drums, paper stock, and run specifications.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter print runs by press method">
+            <button class="pill-btn active" data-filter="all">All Editions (6)</button>
+            <button class="pill-btn" data-filter="risograph">Risograph</button>
+            <button class="pill-btn" data-filter="letterpress">Letterpress</button>
+            <button class="pill-btn" data-filter="hybrid">Hybrid</button>
+          </div>
+        </div>
+
+        <div class="runs-grid" id="runsGrid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE QUOTE & BOOKING FLOW -->
+    <section id="quote-booking" style="background: var(--paper-alt);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-red)"></span>04 / Quote &amp; Press Booking</div>
+            <h2>Estimate Your Print Run &amp; Reserve Press Time</h2>
+            <p>
+              Configure press method, spot ink drums, house paper, and finishing for an instant transparent estimate—then lock in an upcoming Portland press window.
+            </p>
+          </div>
+        </div>
+
+        <div class="quote-layout">
+          <form class="quote-builder" id="quoteForm" novalidate>
+            <!-- Step 1: Press Method -->
+            <div>
+              <div class="form-step-title"><span class="step-num">1</span> Select Press Method</div>
+              <div class="option-cards" id="methodCards">
+                <button type="button" class="option-card selected" data-method="risograph">
+                  <strong>Risograph</strong>
+                  <span>Soy ink drums &bull; 50–2,500+</span>
+                </button>
+                <button type="button" class="option-card" data-method="letterpress">
+                  <strong>Letterpress</strong>
+                  <span>Polymer plate &bull; Crisp bite</span>
+                </button>
+                <button type="button" class="option-card" data-method="hybrid">
+                  <strong>Hybrid Run</strong>
+                  <span>Riso color + Letterpress type</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Format & Paper -->
+            <div>
+              <div class="form-step-title"><span class="step-num">2</span> Format &amp; House Paper</div>
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="formatSelect">Trim Size / Format</label>
+                  <select id="formatSelect">
+                    <option value="poster" data-mult="1.35">11×17" Poster / Broadside</option>
+                    <option value="artprint" data-mult="1.0" selected>8×10" Art Print / Flyer</option>
+                    <option value="zine" data-mult="2.1">5.5×8.5" 16pp Zine (Saddle-Stitched)</option>
+                    <option value="postcard" data-mult="0.72">4×6" Postcard / Mailer</option>
+                    <option value="cards" data-mult="0.85">3.5×2" Calling Cards</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="paperSelect">Paper Stock</label>
+                  <select id="paperSelect"></select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Ink Drums (1–4 layers) -->
+            <div>
+              <div class="form-step-title">
+                <span class="step-num">3</span>
+                <span>Pick Ink Layers (<span id="inkCountLabel">2</span> of 4 max)</span>
+              </div>
+              <div class="ink-picker-grid" id="quoteInkPicker"></div>
+            </div>
+
+            <!-- Step 4: Quantity & Finishing -->
+            <div>
+              <div class="form-step-title"><span class="step-num">4</span> Run Quantity &amp; Finishing</div>
+              <div class="slider-field" style="margin-bottom:8px;">
+                <label for="qtyRange">
+                  <span>Edition Size</span>
+                  <strong id="qtyDisplay" style="color:var(--ink); font-size:0.9rem;">250 copies</strong>
+                </label>
+                <input type="range" id="qtyRange" min="50" max="1500" step="25" value="250" />
+              </div>
+              <div class="qty-presets">
+                <button type="button" class="pill-btn" data-qty="50">50</button>
+                <button type="button" class="pill-btn" data-qty="100">100</button>
+                <button type="button" class="pill-btn active" data-qty="250">250</button>
+                <button type="button" class="pill-btn" data-qty="500">500</button>
+                <button type="button" class="pill-btn" data-qty="1000">1,000</button>
+              </div>
+
+              <div class="finish-grid" style="margin-top:16px;">
+                <label class="check-pill">
+                  <input type="checkbox" name="finish" value="deboss" data-cost="45" />
+                  <span>Blind Deboss / Heavy Bite (+$45)</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="finish" value="trim" data-cost="20" checked />
+                  <span>Full-Bleed Guillotine Trim (+$20)</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="finish" value="corners" data-cost="28" />
+                  <span>Rounded Corners (+$28)</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="finish" value="presscheck" data-cost="0" />
+                  <span>In-Studio Press Check (Free)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 5: Press Window & Contact -->
+            <div>
+              <div class="form-step-title"><span class="step-num">5</span> Reserve Press Slot &amp; Project Details</div>
+              <div class="slot-grid" id="slotGrid" style="margin-bottom:16px;">
+                <button type="button" class="slot-option selected" data-slot="Next Tue–Wed (Express)">
+                  <strong>Tue–Wed</strong>
+                  <span>2 press windows left</span>
+                </button>
+                <button type="button" class="slot-option" data-slot="Next Thu–Fri (Standard)">
+                  <strong>Thu–Fri</strong>
+                  <span>Open schedule</span>
+                </button>
+                <button type="button" class="slot-option" data-slot="Following Week (Flex)">
+                  <strong>Following Week</strong>
+                  <span>Priority letterpress</span>
+                </button>
+              </div>
+
+              <div class="field-grid-2" style="margin-bottom:12px;">
+                <div class="field">
+                  <label for="clientName">Your Name / Studio</label>
+                  <input type="text" id="clientName" placeholder="e.g. Hawthorne Books" required />
+                </div>
+                <div class="field">
+                  <label for="clientEmail">Email for Proofs</label>
+                  <input type="email" id="clientEmail" placeholder="print@studio.example" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="projectNotes">Artwork / Separation Notes (Optional)</label>
+                <textarea id="projectNotes" rows="2" placeholder="Tell us about bleed, color separations, or pickup deadline..."></textarea>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <span class="mono" style="font-size:0.74rem; color:var(--ink-muted)">No payment due until you approve your digital separation proof.</span>
+              <button type="submit" class="btn btn-accent">Lock In Quote &amp; Press Slot</button>
+            </div>
+          </form>
+
+          <!-- Live Job Ticket Sidebar -->
+          <aside class="ticket-card" aria-live="polite">
+            <div class="ticket-head">
+              <div>
+                <div class="mono" style="font-size:0.68rem; color:var(--ink-muted)">OVERPRINT PRESS // PDX</div>
+                <h3 class="serif" style="font-size:1.35rem;">Live Job Ticket</h3>
+              </div>
+              <span class="mono" style="font-size:0.72rem; padding:3px 8px; border:1.5px solid var(--ink);" id="turnaroundBadge">4–5 DAYS</span>
+            </div>
+
+            <div class="mini-proof">
+              <div class="mini-proof-art" id="miniProofArt" aria-hidden="true"></div>
+              <div style="min-width:0;">
+                <div class="mono" style="font-size:0.74rem; font-weight:700;" id="summaryTitle">Risograph &bull; 8×10" Art Print</div>
+                <div class="mono" style="font-size:0.7rem; color:var(--ink-muted); margin-top:2px;" id="summaryPaper">Munken Lynx Rough (150gsm)</div>
+                <div class="ink-dot-strip" id="summaryInks" style="margin-top:8px;"></div>
+              </div>
+            </div>
+
+            <ul class="ticket-lines">
+              <li><span>Master / Plate Setup</span><strong id="costSetup">$48</strong></li>
+              <li><span>Ink Runs (<span id="lineInkCount">2</span> layers)</span><strong id="costInk">$74</strong></li>
+              <li><span>Paper Stock (<span id="lineQty">250</span> shts)</span><strong id="costPaper">$62</strong></li>
+              <li><span>Finishing &amp; Trim</span><strong id="costFinish">$20</strong></li>
+              <li><span>Reserved Window</span><strong id="lineSlot">Next Tue–Wed</strong></li>
+            </ul>
+
+            <div class="ticket-total">
+              <div>
+                <div class="mono" style="font-size:0.7rem; color:var(--ink-muted)">ESTIMATED TOTAL</div>
+                <div class="mono" style="font-size:0.76rem;" id="unitPriceLabel">$0.82 / piece</div>
+              </div>
+              <div class="price" id="totalPrice">$204</div>
+            </div>
+
+            <div class="booking-confirm" id="bookingConfirm" role="status">
+              <div class="mono" style="font-size:0.72rem; font-weight:700; margin-bottom:4px;" id="ticketNumber">TICKET #OP-2025-0000</div>
+              <p style="margin:0; font-size:0.86rem;" id="confirmMessage"></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO INFO BAND -->
+    <section class="studio-band" style="border-bottom: none;">
+      <div class="container studio-grid">
+        <div class="info-card">
+          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-pink)"></span>Visit the Shop</div>
+          <h3>Central Eastside Studio</h3>
+          <p>
+            2418 SE Water Ave, Suite B<br />
+            Portland, OR 97214<br />
+            Tue–Sat, 10am–6pm (Drop-in swatch pickup welcome)
+          </p>
+        </div>
+        <div class="info-card">
+          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-blue)"></span>Press Floor</div>
+          <h3>Our Iron &amp; Drums</h3>
+          <ul>
+            <li>Riso MZ1090 Dual-Drum (11×17" max)</li>
+            <li>Riso RP3700 Single-Drum (Heavy solids)</li>
+            <li>Vandercook SP-15 Cylinder Letterpress</li>
+            <li>Challenge 26.5" Hydraulic Guillotine</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="eyebrow"><span class="eyebrow-dot" style="background:var(--riso-green)"></span>File Prep</div>
+          <h3>Print-Ready Guidelines</h3>
+          <ul>
+            <li>300 DPI grayscale PDFs, one page per ink layer</li>
+            <li>Keep 0.25" margins for unbleached Riso grip</li>
+            <li>Avoid 100% heavy ink on lead edge to stop track marks</li>
+            <li>Free pre-flight check included with every run</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="yearNow"></span> OVERPRINT PRESS &bull; PORTLAND, OREGON</div>
+      <div>SOY-BASED INKS &bull; 100% WIND-POWERED STUDIO &bull; LOCAL PICKUP &amp; SHIPPING</div>
+    </div>
+  </footer>
+
+  <!-- Separation Plates Modal -->
+  <div class="modal-backdrop" id="runModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div>
+          <div class="mono" style="font-size:0.72rem; color:var(--ink-muted)" id="modalMeta"></div>
+          <h3 class="serif" style="font-size:1.6rem;" id="modalTitle"></h3>
+        </div>
+        <button class="btn btn-sm" id="closeModal" aria-label="Close separation breakdown">Close &times;</button>
+      </div>
+      <p id="modalDesc" style="margin:0 0 14px; color:var(--ink-muted); font-size:0.94rem;"></p>
+      <div class="mono" style="font-size:0.74rem; font-weight:700; text-transform:uppercase;">Press Sheet Separation Plates</div>
+      <div class="plates-grid" id="modalPlates"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-top:12px; border-top:1px dashed var(--border);">
+        <span class="mono" style="font-size:0.76rem;" id="modalSpecs"></span>
+        <button class="btn btn-primary btn-sm" id="quoteSimilarBtn">Configure Similar Run &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+         STUDIO DATA
+      ----------------------------- */
+      const INKS = [
+        { id: "pink", name: "Fluorescent Pink", hex: "#ff48b0", code: "S-4263", note: "Vibrant neon soy ink" },
+        { id: "blue", name: "Riso Blue", hex: "#0078bf", code: "S-4255", note: "Classic medium cobalt" },
+        { id: "yellow", name: "Sunflower", hex: "#ffb511", code: "S-4260", note: "Warm golden yellow" },
+        { id: "red", name: "Bright Red", hex: "#f15060", code: "S-4259", note: "Punchy coral-crimson" },
+        { id: "green", name: "Hunter Green", hex: "#00a95c", code: "S-4257", note: "Deep botanical emerald" },
+        { id: "teal", name: "Teal", hex: "#00838a", code: "S-4268", note: "Rich Pacific Northwest cyan" },
+        { id: "orange", name: "Fluo Orange", hex: "#ff6c2f", code: "S-4265", note: "High-energy warm glow" },
+        { id: "black", name: "Soy Black", hex: "#1a1917", code: "S-4253", note: "Crisp matte charcoal" }
+      ];
+
+      const STOCKS = [
+        {
+          id: "munken",
+          mill: "ARCTIC PAPER",
+          name: "Munken Lynx Rough",
+          weight: "150 GSM / 100# Text",
+          color: "#f7f3e8",
+          speckle: "#cfc6b4",
+          texture: "Toothy Uncoated",
+          absorb: "Very Fast / Zero Smudge",
+          tier: "$ Standard",
+          costPerSheet: 0.24,
+          fiberSeed: 1,
+          bite: 0.25,
+          loupeTag: "12× FIBER LOUPE • RISOGRAPH ZINE STAPLE",
+          desc: "Our everyday favorite for zines, posters, and booklets. Bulky tactile feel with warm natural whiteness that makes fluorescent inks sing.",
+          compat: [
+            { label: "Risograph Ideal", cls: "tag-riso" },
+            { label: "FSC Certified", cls: "tag-eco" }
+          ]
+        },
+        {
+          id: "lettra",
+          mill: "CRANE & CO.",
+          name: "Lettra Pearl White",
+          weight: "110# / 300 GSM Cotton",
+          color: "#faf7f0",
+          speckle: "#dfd8c8",
+          texture: "Fluffy 100% Cotton",
+          absorb: "Deep Cushion Bite",
+          tier: "$$$ Reserve",
+          costPerSheet: 0.68,
+          fiberSeed: 2,
+          bite: 0.95,
+          loupeTag: "12× FIBER LOUPE • DEEP LETTERPRESS IMPRESSION",
+          desc: "Unfinished 100% cotton rag engineered specifically for letterpress. Holds dramatic sculpted impression without cracking on the reverse.",
+          compat: [
+            { label: "Letterpress Ideal", cls: "tag-letter" },
+            { label: "Hybrid Ready", cls: "tag-riso" }
+          ]
+        },
+        {
+          id: "french",
+          mill: "FRENCH PAPER CO.",
+          name: "Pop-Tone Whip Cream",
+          weight: "100# Cover / 270 GSM",
+          color: "#f4ebd3",
+          speckle: "#d8ccb0",
+          texture: "Warm Smooth Vellum",
+          absorb: "Balanced / Crisp Solids",
+          tier: "$$ Studio",
+          costPerSheet: 0.36,
+          fiberSeed: 3,
+          bite: 0.55,
+          loupeTag: "12× FIBER LOUPE • WARM CREAM COVER STOCK",
+          desc: "Milled in Michigan with hydroelectric power. A creamy vintage undertone that adds instant warmth to 2-color gig posters and postcards.",
+          compat: [
+            { label: "Risograph Ideal", cls: "tag-riso" },
+            { label: "Letterpress Ready", cls: "tag-letter" },
+            { label: "Hydro-Milled", cls: "tag-eco" }
+          ]
+        },
+        {
+          id: "mohawk",
+          mill: "MOHAWK FINE PAPERS",
+          name: "Superfine Eggshell",
+          weight: "120# Cover / 324 GSM",
+          color: "#fbfaf6",
+          speckle: "#e1ded4",
+          texture: "Fine Eggshell Finish",
+          absorb: "Ultra-Sharp Detail",
+          tier: "$$$ Reserve",
+          costPerSheet: 0.56,
+          fiberSeed: 4,
+          bite: 0.72,
+          loupeTag: "12× FIBER LOUPE • ARCHIVAL GALLERY GRADE",
+          desc: "Archival, acid-free cover weight with an immaculate eggshell finish. Ideal for fine-line illustration editions, menus, and calling cards.",
+          compat: [
+            { label: "Letterpress Ideal", cls: "tag-letter" },
+            { label: "Risograph Ideal", cls: "tag-riso" }
+          ]
+        },
+        {
+          id: "kraft",
+          mill: "NEENAH ENVIRONMENT",
+          name: "Grocer Kraft",
+          weight: "80# Cover / 216 GSM",
+          color: "#cfb896",
+          speckle: "#9a7d56",
+          texture: "Raw Recycled Fiber",
+          absorb: "Rich Dark Overprint",
+          tier: "$$ Studio",
+          costPerSheet: 0.32,
+          fiberSeed: 5,
+          bite: 0.45,
+          loupeTag: "12× FIBER LOUPE • 100% POST-CONSUMER FLECKS",
+          desc: "100% recycled post-consumer kraft with visible organic flecks. Pair with Soy Black, Bright Red, or Hunter Green for bold packaging sleeves.",
+          compat: [
+            { label: "Risograph Ideal", cls: "tag-riso" },
+            { label: "100% PCW Recycled", cls: "tag-eco" }
+          ]
+        }
+      ];
+
+      const PRINT_RUNS = [
+        {
+          id: "pdx-zine",
+          title: "Cascade Botanical Almanac",
+          client: "Forest Park Field Notes",
+          method: "risograph",
+          format: "zine",
+          paperId: "munken",
+          qty: 400,
+          inks: ["green", "pink", "yellow"],
+          summary: "3-color 24pp risograph field guide featuring overlapping botanical silhouettes and halftone elevation maps.",
+          artType: "botanical"
+        },
+        {
+          id: "roaster-box",
+          title: "Willamette Roasters Belly Bands",
+          client: "Water Ave Coffee",
+          method: "letterpress",
+          format: "cards",
+          paperId: "kraft",
+          qty: 1000,
+          inks: ["black", "orange"],
+          summary: "Heavy-impression Vandercook cylinder letterpress sleeves on 100% recycled Grocer Kraft with blind score folds.",
+          artType: "coffee"
+        },
+        {
+          id: "jazz-poster",
+          title: "Late Night at Mississippi Studios",
+          client: "Quartet Series Vol. 4",
+          method: "risograph",
+          format: "poster",
+          paperId: "french",
+          qty: 250,
+          inks: ["blue", "pink", "yellow"],
+          summary: "11×17\" concert poster mixing Riso Blue and Fluorescent Pink into deep violet overprints on Whip Cream cover.",
+          artType: "jazz"
+        },
+        {
+          id: "ceramics-card",
+          title: "Kiln & Clay Calling Cards",
+          client: "Sabin Ceramics Co-op",
+          method: "letterpress",
+          format: "cards",
+          paperId: "lettra",
+          qty: 300,
+          inks: ["teal", "black"],
+          summary: "Double-thick Crane Lettra Pearl White cotton cards with deep debossed studio mark and hand-mixed Teal ink.",
+          artType: "ceramics"
+        },
+        {
+          id: "film-fest",
+          title: "Pacific Rain 16mm Film Festival",
+          client: "Hollywood Theatre Benefit",
+          method: "hybrid",
+          format: "poster",
+          paperId: "mohawk",
+          qty: 150,
+          inks: ["red", "blue", "black"],
+          summary: "Two-drum Risograph halftone gradients overprinted with crisp letterpress wood-type headline on Mohawk Superfine.",
+          artType: "film"
+        },
+        {
+          id: "bakery-menu",
+          title: "Autumn Sourdough & Wine List",
+          client: "Tabor Hearth Bakery",
+          method: "hybrid",
+          format: "artprint",
+          paperId: "french",
+          qty: 200,
+          inks: ["yellow", "green", "black"],
+          summary: "Risograph background illustrations finished with blind-debossed letterpress crest for daily table service.",
+          artType: "bakery"
+        }
+      ];
+
+      function getInk(id) {
+        return INKS.find(i => i.id === id) || INKS[0];
+      }
+
+      function getStock(id) {
+        return STOCKS.find(s => s.id === id) || STOCKS[0];
+      }
+
+      /* -----------------------------
+         MOBILE MENU
+      ----------------------------- */
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      mobileToggle.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        mobileToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileDrawer.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          mobileToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* -----------------------------
+         HERO LIVE OVERPRINT SIMULATOR
+      ----------------------------- */
+      const simState = {
+        preset: "zine",
+        layers: { pink: true, blue: true, yellow: true },
+        dx: 5,
+        dy: -3
+      };
+
+      const layerYellow = document.getElementById("layerYellow");
+      const layerPink = document.getElementById("layerPink");
+      const layerBlue = document.getElementById("layerBlue");
+      const regX = document.getElementById("regX");
+      const regY = document.getElementById("regY");
+      const regXVal = document.getElementById("regXVal");
+      const regYVal = document.getElementById("regYVal");
+      const offsetReadout = document.getElementById("offsetReadout");
+
+      function buildHeroPreset(preset) {
+        if (preset === "zine") {
+          layerYellow.innerHTML = `
+            <circle cx="205" cy="195" r="118" fill="#ffb511" opacity="0.92" />
+            <rect x="44" y="335" width="312" height="58" fill="#ffb511" opacity="0.9" />
+            <circle cx="96" cy="95" r="32" fill="#ffb511" opacity="0.85" />
+          `;
+          layerPink.innerHTML = `
+            <path d="M58 295 C100 130, 290 120, 342 295 Z" fill="#ff48b0" opacity="0.88" />
+            <circle cx="290" cy="128" r="54" fill="#ff48b0" opacity="0.85" />
+            <rect x="44" y="408" width="160" height="24" fill="#ff48b0" opacity="0.9" />
+          `;
+          layerBlue.innerHTML = `
+            <rect x="64" y="135" width="136" height="190" fill="#0078bf" opacity="0.82" />
+            <polygon points="215,150 344,325 180,325" fill="#0078bf" opacity="0.84" />
+            <text x="46" y="378" font-family="Georgia, serif" font-weight="700" font-size="38" fill="#0078bf" letter-spacing="-1">PDX ZINE FEST</text>
+            <text x="48" y="448" font-family="ui-monospace, monospace" font-size="13" fill="#0078bf">SE WATER AVE &bull; OCT 18–19 &bull; 3-DRUM RISO</text>
+          `;
+        } else if (preset === "flora") {
+          layerYellow.innerHTML = `
+            <ellipse cx="200" cy="215" rx="135" ry="155" fill="#ffb511" opacity="0.85" />
+            <circle cx="112" cy="368" r="46" fill="#ffb511" opacity="0.88" />
+            <circle cx="292" cy="108" r="34" fill="#ffb511" opacity="0.88" />
+          `;
+          layerPink.innerHTML = `
+            <path d="M200 72 C255 130, 255 235, 200 310 C145 235, 145 130, 200 72 Z" fill="#ff48b0" opacity="0.86" />
+            <path d="M98 180 C165 185, 205 245, 200 315 C140 295, 92 250, 98 180 Z" fill="#ff48b0" opacity="0.82" />
+            <path d="M302 180 C235 185, 195 245, 200 315 C260 295, 308 250, 302 180 Z" fill="#ff48b0" opacity="0.82" />
+          `;
+          layerBlue.innerHTML = `
+            <line x1="200" y1="88" x2="200" y2="418" stroke="#0078bf" stroke-width="10" stroke-linecap="round" />
+            <ellipse cx="148" cy="340" rx="54" ry="22" transform="rotate(-24 148 340)" fill="#0078bf" opacity="0.86" />
+            <ellipse cx="252" cy="340" rx="54" ry="22" transform="rotate(24 252 340)" fill="#0078bf" opacity="0.86" />
+            <text x="58" y="446" font-family="Georgia, serif" font-weight="700" font-size="29" fill="#0078bf">CASCADIA FLORA No. 09</text>
+          `;
+        } else {
+          layerYellow.innerHTML = `
+            <rect x="42" y="54" width="316" height="84" fill="#ffb511" opacity="0.92" />
+            <circle cx="150" cy="272" r="96" fill="#ffb511" opacity="0.88" />
+            <rect x="260" y="210" width="90" height="175" fill="#ffb511" opacity="0.85" />
+          `;
+          layerPink.innerHTML = `
+            <circle cx="242" cy="250" r="94" fill="#ff48b0" opacity="0.86" />
+            <rect x="42" y="160" width="110" height="225" fill="#ff48b0" opacity="0.78" />
+            <circle cx="96" cy="96" r="24" fill="#ff48b0" opacity="0.95" />
+          `;
+          layerBlue.innerHTML = `
+            <rect x="135" y="152" width="128" height="232" fill="#0078bf" opacity="0.78" />
+            <circle cx="198" cy="268" r="46" fill="#faf5ea" />
+            <circle cx="198" cy="268" r="20" fill="#0078bf" />
+            <text x="48" y="112" font-family="Georgia, serif" font-weight="700" font-size="42" fill="#0078bf">EASTSIDE JAZZ</text>
+            <text x="46" y="438" font-family="ui-monospace, monospace" font-size="14" fill="#0078bf">FRIDAY QUARTET &bull; DOORS 8PM &bull; PORTLAND</text>
+          `;
+        }
+        updateHeroTransform();
+      }
+
+      function updateHeroTransform() {
+        const dx = Number(simState.dx);
+        const dy = Number(simState.dy);
+
+        layerPink.style.display = simState.layers.pink ? "inline" : "none";
+        layerBlue.style.display = simState.layers.blue ? "inline" : "none";
+        layerYellow.style.display = simState.layers.yellow ? "inline" : "none";
+
+        layerPink.setAttribute("transform", `translate(${dx}, ${dy})`);
+        layerBlue.setAttribute("transform", `translate(${(-dx * 0.7).toFixed(1)}, ${(-dy * 0.7).toFixed(1)})`);
+        layerYellow.setAttribute("transform", `translate(${(dx * 0.35).toFixed(1)}, ${(-dy * 0.45).toFixed(1)})`);
+
+        const mmX = (dx * 0.4).toFixed(1);
+        const mmY = (dy * 0.4).toFixed(1);
+        regXVal.textContent = `${dx > 0 ? "+" : ""}${mmX}mm`;
+        regYVal.textContent = `${dy > 0 ? "+" : ""}${mmY}mm`;
+        offsetReadout.textContent = `Δ ${mmX}, ${mmY}mm`;
+      }
+
+      document.querySelectorAll(".sim-presets .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".sim-presets .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          simState.preset = btn.dataset.preset;
+          buildHeroPreset(simState.preset);
+        });
+      });
+
+      document.querySelectorAll(".layer-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.layer;
+          simState.layers[key] = !simState.layers[key];
+          btn.classList.toggle("off", !simState.layers[key]);
+          btn.setAttribute("aria-pressed", String(simState.layers[key]));
+          updateHeroTransform();
+        });
+      });
+
+      regX.addEventListener("input", () => { simState.dx = regX.value; updateHeroTransform(); });
+      regY.addEventListener("input", () => { simState.dy = regY.value; updateHeroTransform(); });
+      document.getElementById("resetReg").addEventListener("click", () => {
+        regX.value = 0;
+        regY.value = 0;
+        simState.dx = 0;
+        simState.dy = 0;
+        updateHeroTransform();
+      });
+
+      buildHeroPreset("zine");
+
+      /* -----------------------------
+         INK LAB & HALFTONE MIXER
+      ----------------------------- */
+      const mixerState = {
+        activeSlot: "A",
+        inkA: "pink",
+        inkB: "blue",
+        densityA: 85,
+        densityB: 80
+      };
+
+      const drumRack = document.getElementById("drumRack");
+      const halftoneCanvas = document.getElementById("halftoneCanvas");
+      const hCtx = halftoneCanvas.getContext("2d");
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        return {
+          r: parseInt(clean.slice(0, 2), 16),
+          g: parseInt(clean.slice(2, 4), 16),
+          b: parseInt(clean.slice(4, 6), 16)
+        };
+      }
+
+      function describeOverprint(idA, idB) {
+        const pair = [idA, idB].sort().join("+");
+        const names = {
+          "blue+pink": "Electric Violet Overprint",
+          "blue+yellow": "Emerald Leaf Overprint",
+          "pink+yellow": "Vibrant Vermilion Overprint",
+          "blue+red": "Deep Plum Overprint",
+          "green+pink": "Muted Slate-Brown Overprint",
+          "green+yellow": "Chartreuse Moss Overprint",
+          "orange+teal": "Warm Umber Overprint",
+          "blue+orange": "Rich Espresso Overprint",
+          "pink+teal": "Indigo Berry Overprint",
+          "red+yellow": "Tangerine Glow Overprint"
+        };
+        if (idA === idB) return "Double-Hit Deep Spot Density";
+        if (idA === "black" || idB === "black") return "Rich Tinted Charcoal Overprint";
+        return names[pair] || "Custom Multiply Third Tone";
+      }
+
+      function renderDrumRack() {
+        drumRack.innerHTML = "";
+        INKS.forEach(ink => {
+          const isA = mixerState.inkA === ink.id;
+          const isB = mixerState.inkB === ink.id;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "drum-card" + (isA ? " selected-a" : "") + (isB ? " selected-b" : "");
+          card.style.textAlign = "left";
+          card.innerHTML = `
+            ${isA || isB ? `<span class="drum-badge">${isA && isB ? "A + B" : isA ? "LAYER A" : "LAYER B"}</span>` : ""}
+            <div class="drum-swatch" style="background:${ink.hex}"></div>
+            <div class="drum-name">${ink.name}</div>
+            <div class="drum-meta">${ink.code} &bull; ${ink.note}</div>
+          `;
+          card.addEventListener("click", () => {
+            if (mixerState.activeSlot === "A") mixerState.inkA = ink.id;
+            else mixerState.inkB = ink.id;
+            renderDrumRack();
+            drawHalftoneMix();
+          });
+          drumRack.appendChild(card);
+        });
+      }
+
+      function drawHalftoneCircle(ctx, cx, cy, radius, hex, densityPct, angleDeg) {
+        const spacing = 8;
+        const maxDot = 4.4;
+        const dotR = maxDot * Math.sqrt(densityPct / 100);
+        const rad = (angleDeg * Math.PI) / 180;
+        const cos = Math.cos(rad);
+        const sin = Math.sin(rad);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Subtle underlying soy tint
+        ctx.fillStyle = hex;
+        ctx.globalAlpha = (densityPct / 100) * 0.28;
+        ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+        // Angled halftone screen dots
+        ctx.globalAlpha = 0.88;
+        ctx.fillStyle = hex;
+        const span = radius + 24;
+        for (let x = -span; x <= span; x += spacing) {
+          for (let y = -span; y <= span; y += spacing) {
+            const rx = cx + x * cos - y * sin;
+            const ry = cy + x * sin + y * cos;
+            ctx.beginPath();
+            ctx.arc(rx, ry, dotR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawHalftoneMix() {
+        const inkA = getInk(mixerState.inkA);
+        const inkB = getInk(mixerState.inkB);
+
+        document.getElementById("slotLabelA").textContent = inkA.name;
+        document.getElementById("slotLabelB").textContent = inkB.name;
+        document.getElementById("slotSwatchA").style.background = inkA.hex;
+        document.getElementById("slotSwatchB").style.background = inkB.hex;
+        document.getElementById("densityAVal").textContent = mixerState.densityA + "%";
+        document.getElementById("densityBVal").textContent = mixerState.densityB + "%";
+        document.getElementById("mixFormula").textContent = `${inkA.name} (${mixerState.densityA}%) × ${inkB.name} (${mixerState.densityB}%)`;
+        document.getElementById("mixResultName").textContent = "→ " + describeOverprint(inkA.id, inkB.id);
+
+        const w = halftoneCanvas.width;
+        const h = halftoneCanvas.height;
+        hCtx.clearRect(0, 0, w, h);
+
+        // Warm paper base
+        hCtx.fillStyle = "#faf6ec";
+        hCtx.fillRect(0, 0, w, h);
+
+        // Paper grain specks
+        hCtx.fillStyle = "rgba(26,25,23,0.04)";
+        for (let i = 0; i < 240; i++) {
+          const px = (i * 73) % w;
+          const py = (i * 41) % h;
+          hCtx.fillRect(px, py, 1.5, 1.5);
+        }
+
+        hCtx.save();
+        hCtx.globalCompositeOperation = "multiply";
+        drawHalftoneCircle(hCtx, 146, 105, 76, inkA.hex, mixerState.densityA, 15);
+        drawHalftoneCircle(hCtx, 234, 105, 76, inkB.hex, mixerState.densityB, 75);
+        hCtx.restore();
+
+        // Crisp annotation ticks
+        hCtx.fillStyle = "#1a1917";
+        hCtx.font = "11px ui-monospace, monospace";
+        hCtx.fillText("15° SCREEN", 20, 196);
+        hCtx.fillText("OVERPRINT", 156, 22);
+        hCtx.fillText("75° SCREEN", 290, 196);
+      }
+
+      document.getElementById("slotBtnA").addEventListener("click", () => {
+        mixerState.activeSlot = "A";
+        document.getElementById("slotBtnA").classList.add("active");
+        document.getElementById("slotBtnB").classList.remove("active");
+      });
+      document.getElementById("slotBtnB").addEventListener("click", () => {
+        mixerState.activeSlot = "B";
+        document.getElementById("slotBtnB").classList.add("active");
+        document.getElementById("slotBtnA").classList.remove("active");
+      });
+      document.getElementById("densityA").addEventListener("input", e => {
+        mixerState.densityA = Number(e.target.value);
+        drawHalftoneMix();
+      });
+      document.getElementById("densityB").addEventListener("input", e => {
+        mixerState.densityB = Number(e.target.value);
+        drawHalftoneMix();
+      });
+
+      renderDrumRack();
+      drawHalftoneMix();
+
+      /* -----------------------------
+         PAPER STOCKS EXPLORER
+      ----------------------------- */
+      let activeStockId = "lettra";
+      const stockList = document.getElementById("stockList");
+      const paperCanvas = document.getElementById("paperCanvas");
+      const pCtx = paperCanvas.getContext("2d");
+
+      function renderStockList() {
+        stockList.innerHTML = "";
+        STOCKS.forEach(stock => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stock-item" + (stock.id === activeStockId ? " active" : "");
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", String(stock.id === activeStockId));
+          btn.innerHTML = `
+            <span class="stock-chip" style="background:${stock.color}"></span>
+            <div class="stock-info" style="text-align:left;">
+              <div class="stock-title">${stock.name}</div>
+              <div class="stock-sub">${stock.mill} &bull; ${stock.weight}</div>
+            </div>
+            <span class="mono" style="font-size:0.74rem;">${stock.tier}</span>
+          `;
+          btn.addEventListener("click", () => {
+            activeStockId = stock.id;
+            renderStockList();
+            renderStockInspector(stock);
+          });
+          stockList.appendChild(btn);
+        });
+      }
+
+      function drawPaperLoupe(stock) {
+        const w = paperCanvas.width;
+        const h = paperCanvas.height;
+        pCtx.clearRect(0, 0, w, h);
+
+        // Base sheet fill
+        pCtx.fillStyle = stock.color;
+        pCtx.fillRect(0, 0, w, h);
+
+        // Deterministic pseudo-random fiber rendering
+        let seed = stock.fiberSeed * 1337;
+        const rand = () => {
+          seed = (seed * 16807) % 2147483647;
+          return (seed - 1) / 2147483646;
+        };
+
+        // Fine paper tooth / grain
+        for (let i = 0; i < 1600; i++) {
+          const x = rand() * w;
+          const y = rand() * h;
+          const r = rand() * 1.4 + 0.3;
+          pCtx.fillStyle = i % 3 === 0 ? stock.speckle : "rgba(255,255,255,0.45)";
+          pCtx.globalAlpha = stock.id === "kraft" ? 0.45 : 0.28;
+          pCtx.fillRect(x, y, r, r);
+        }
+
+        // Cotton / recycled fibers
+        const fiberCount = stock.id === "kraft" ? 130 : stock.id === "lettra" ? 95 : 55;
+        pCtx.lineWidth = 1;
+        for (let i = 0; i < fiberCount; i++) {
+          const x = rand() * w;
+          const y = rand() * h;
+          const len = rand() * 16 + 6;
+          const ang = rand() * Math.PI * 2;
+          pCtx.strokeStyle = stock.speckle;
+          pCtx.globalAlpha = stock.id === "kraft" ? 0.55 : 0.3;
+          pCtx.beginPath();
+          pCtx.moveTo(x, y);
+          pCtx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+          pCtx.stroke();
+        }
+
+        pCtx.globalAlpha = 1;
+
+        // Simulated letterpress blind deboss / ink impression specimen
+        const bitePx = stock.bite * 2.6;
+        pCtx.save();
+        pCtx.font = "700 44px Georgia, serif";
+        pCtx.textAlign = "center";
+        pCtx.textBaseline = "middle";
+
+        // Bottom highlight edge of deboss
+        pCtx.fillStyle = "rgba(255,255,255,0.75)";
+        pCtx.fillText("OVERPRINT", w / 2 + bitePx * 0.5, h / 2 - 10 + bitePx);
+
+        // Inner top shadow of deboss
+        pCtx.fillStyle = "rgba(26,25,23,0.38)";
+        pCtx.fillText("OVERPRINT", w / 2 - bitePx * 0.4, h / 2 - 10 - bitePx * 0.65);
+
+        // Inked surface
+        pCtx.fillStyle = stock.id === "lettra" ? "#2c2925" : "#1a1917";
+        pCtx.globalAlpha = stock.id === "lettra" ? 0.85 : 0.92;
+        pCtx.fillText("OVERPRINT", w / 2, h / 2 - 10);
+
+        // Registration rule line
+        pCtx.font = "12px ui-monospace, monospace";
+        pCtx.globalAlpha = 0.72;
+        pCtx.fillText(`IMPRESSION DEPTH: ${Math.round(stock.bite * 100)}% • ${stock.weight.toUpperCase()}`, w / 2, h / 2 + 34);
+        pCtx.restore();
+      }
+
+      function renderStockInspector(stock) {
+        document.getElementById("inspMill").textContent = stock.mill;
+        document.getElementById("inspName").textContent = stock.name;
+        document.getElementById("inspWeight").textContent = stock.weight;
+        document.getElementById("inspLoupeTag").textContent = stock.loupeTag;
+        document.getElementById("inspDesc").textContent = stock.desc;
+        document.getElementById("inspTexture").textContent = stock.texture;
+        document.getElementById("inspAbsorb").textContent = stock.absorb;
+        document.getElementById("inspTier").textContent = stock.tier;
+
+        const compatWrap = document.getElementById("inspCompat");
+        compatWrap.innerHTML = stock.compat.map(c => `<span class="tag ${c.cls}">${c.label}</span>`).join("");
+        drawPaperLoupe(stock);
+      }
+
+      document.getElementById("useStockBtn").addEventListener("click", () => {
+        const paperSelect = document.getElementById("paperSelect");
+        paperSelect.value = activeStockId;
+        updateQuote();
+        document.getElementById("quote-booking").scrollIntoView({ behavior: "smooth" });
+      });
+
+      renderStockList();
+      renderStockInspector(getStock(activeStockId));
+
+      /* -----------------------------
+         PRINT RUNS GALLERY & SEPARATION MODAL
+      ----------------------------- */
+      function buildRunSvgLayers(run, onlyLayerIndex = null) {
+        const colors = run.inks.map(id => getInk(id).hex);
+        const c0 = colors[0] || "#1a1917";
+        const c1 = colors[1] || c0;
+        const c2 = colors[2] || c1;
+
+        const show = idx => onlyLayerIndex === null || onlyLayerIndex === idx;
+        let parts = `<rect width="320" height="240" fill="${getStock(run.paperId).color}" />`;
+
+        if (run.artType === "botanical") {
+          if (show(2)) parts += `<g style="mix-blend-mode:multiply"><circle cx="160" cy="116" r="76" fill="${c2}" opacity="0.88" /><rect x="28" y="182" width="264" height="32" fill="${c2}" opacity="0.75" /></g>`;
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><path d="M160 36 C198 85, 198 145, 160 185 C122 145, 122 85, 160 36 Z" fill="${c1}" opacity="0.85" /><circle cx="242" cy="70" r="28" fill="${c1}" opacity="0.8" /></g>`;
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><path d="M90 120 Q160 175 230 120 Q160 198 90 120 Z" fill="${c0}" opacity="0.9" /><line x1="160" y1="42" x2="160" y2="200" stroke="${c0}" stroke-width="6" /><text x="38" y="203" font-family="Georgia, serif" font-weight="700" font-size="18" fill="${c0}">CASCADE ALMANAC</text></g>`;
+        } else if (run.artType === "coffee") {
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><rect x="26" y="34" width="268" height="172" fill="none" stroke="${c1}" stroke-width="8" /><circle cx="160" cy="108" r="46" fill="${c1}" opacity="0.9" /></g>`;
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><rect x="40" y="48" width="240" height="144" fill="none" stroke="${c0}" stroke-width="2" stroke-dasharray="6 4" /><text x="160" y="112" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="24" fill="${c0}">WILLAMETTE</text><text x="160" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="${c0}">SINGLE ORIGIN &bull; PDX</text></g>`;
+        } else if (run.artType === "jazz") {
+          if (show(2)) parts += `<g style="mix-blend-mode:multiply"><circle cx="115" cy="118" r="64" fill="${c2}" opacity="0.9" /><rect x="195" y="42" width="90" height="156" fill="${c2}" opacity="0.85" /></g>`;
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><circle cx="182" cy="118" r="64" fill="${c1}" opacity="0.85" /><rect x="34" y="42" width="70" height="156" fill="${c1}" opacity="0.7" /></g>`;
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><circle cx="150" cy="118" r="34" fill="${c0}" opacity="0.88" /><text x="38" y="216" font-family="Georgia, serif" font-weight="700" font-size="21" fill="${c0}">MISSISSIPPI QUARTET</text></g>`;
+        } else if (run.artType === "ceramics") {
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><path d="M116 175 C110 110, 130 70, 160 66 C190 70, 210 110, 204 175 Z" fill="${c0}" opacity="0.86" /><rect x="134" y="54" width="52" height="16" rx="4" fill="${c0}" /></g>`;
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><rect x="24" y="24" width="272" height="192" fill="none" stroke="${c1}" stroke-width="2" /><text x="160" y="202" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" letter-spacing="3" fill="${c1}">KILN &amp; CLAY CO-OP</text></g>`;
+        } else if (run.artType === "film") {
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><rect x="30" y="34" width="160" height="172" fill="${c0}" opacity="0.85" /><circle cx="242" cy="82" r="40" fill="${c0}" opacity="0.85" /></g>`;
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><rect x="128" y="34" width="162" height="172" fill="${c1}" opacity="0.8" /></g>`;
+          if (show(2)) parts += `<g style="mix-blend-mode:multiply"><text x="160" y="106" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="30" fill="${c2}">16MM RAIN</text><text x="160" y="138" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="${c2}">HOLLYWOOD THEATRE</text></g>`;
+        } else {
+          if (show(0)) parts += `<g style="mix-blend-mode:multiply"><ellipse cx="160" cy="112" rx="98" ry="56" fill="${c0}" opacity="0.9" /></g>`;
+          if (show(1)) parts += `<g style="mix-blend-mode:multiply"><path d="M90 100 Q125 75 160 100 T230 100" fill="none" stroke="${c1}" stroke-width="9" stroke-linecap="round" /><path d="M90 128 Q125 103 160 128 T230 128" fill="none" stroke="${c1}" stroke-width="9" stroke-linecap="round" /></g>`;
+          if (show(2)) parts += `<g style="mix-blend-mode:multiply"><text x="160" y="202" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="20" fill="${c2}">TABOR HEARTH</text></g>`;
+        }
+
+        return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">${parts}</svg>`;
+      }
+
+      const runsGrid = document.getElementById("runsGrid");
+      const runModal = document.getElementById("runModal");
+      let activeFilter = "all";
+      let modalRun = null;
+
+      function renderRuns() {
+        runsGrid.innerHTML = "";
+        const filtered = activeFilter === "all" ? PRINT_RUNS : PRINT_RUNS.filter(r => r.method === activeFilter);
+        filtered.forEach(run => {
+          const stock = getStock(run.paperId);
+          const card = document.createElement("article");
+          card.className = "run-card";
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `Inspect ${run.title} separation plates`);
+          card.innerHTML = `
+            <div class="run-art">
+              <span class="run-method-badge">${run.method}</span>
+              ${buildRunSvgLayers(run)}
+            </div>
+            <div class="run-body">
+              <div>
+                <div class="mono" style="font-size:0.7rem; color:var(--ink-muted)">${run.client}</div>
+                <h3 class="serif" style="margin-top:2px;">${run.title}</h3>
+              </div>
+              <p style="margin:0; font-size:0.86rem; color:var(--ink-muted);">${run.summary}</p>
+              <div class="run-meta-row">
+                <span class="ink-dot-strip">
+                  ${run.inks.map(id => `<span style="background:${getInk(id).hex}" title="${getInk(id).name}"></span>`).join("")}
+                  <span style="width:auto; height:auto; border:none; margin-left:4px;">${run.inks.length} inks</span>
+                </span>
+                <span>${run.qty} pcs &bull; ${stock.name.split(" ")[0]}</span>
+              </div>
+            </div>
+          `;
+          const open = () => openRunModal(run);
+          card.addEventListener("click", open);
+          card.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              open();
+            }
+          });
+          runsGrid.appendChild(card);
+        });
+      }
+
+      function openRunModal(run) {
+        modalRun = run;
+        const stock = getStock(run.paperId);
+        document.getElementById("modalMeta").textContent = `${run.method.toUpperCase()} EDITION • ${run.client.toUpperCase()}`;
+        document.getElementById("modalTitle").textContent = run.title;
+        document.getElementById("modalDesc").textContent = run.summary;
+        document.getElementById("modalSpecs").textContent = `Run of ${run.qty} • ${stock.name} (${stock.weight})`;
+
+        const platesWrap = document.getElementById("modalPlates");
+        let html = "";
+        run.inks.forEach((inkId, idx) => {
+          const ink = getInk(inkId);
+          html += `
+            <div class="plate-card">
+              ${buildRunSvgLayers(run, idx)}
+              <span>Plate ${idx + 1}: ${ink.name}</span>
+            </div>
+          `;
+        });
+        html += `
+          <div class="plate-card" style="background:#efe8d6;">
+            ${buildRunSvgLayers(run, null)}
+            <span><strong>Composite Proof</strong></span>
+          </div>
+        `;
+        platesWrap.innerHTML = html;
+        runModal.classList.add("open");
+      }
+
+      document.getElementById("closeModal").addEventListener("click", () => runModal.classList.remove("open"));
+      runModal.addEventListener("click", e => {
+        if (e.target === runModal) runModal.classList.remove("open");
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") runModal.classList.remove("open");
+      });
+
+      document.getElementById("quoteSimilarBtn").addEventListener("click", () => {
+        if (!modalRun) return;
+        quoteState.method = modalRun.method;
+        quoteState.inks = [...modalRun.inks];
+        quoteState.qty = modalRun.qty;
+        document.getElementById("formatSelect").value = modalRun.format;
+        document.getElementById("paperSelect").value = modalRun.paperId;
+        document.getElementById("qtyRange").value = Math.min(1500, Math.max(50, modalRun.qty));
+        syncQuoteControls();
+        updateQuote();
+        runModal.classList.remove("open");
+        document.getElementById("quote-booking").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.querySelectorAll(".filter-bar .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-bar .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          renderRuns();
+        });
+      });
+
+      renderRuns();
+
+      /* -----------------------------
+         INTERACTIVE QUOTE & BOOKING
+      ----------------------------- */
+      const quoteState = {
+        method: "risograph",
+        inks: ["pink", "blue"],
+        qty: 250,
+        slot: "Next Tue–Wed (Express)"
+      };
+
+      const paperSelect = document.getElementById("paperSelect");
+      STOCKS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.name} — ${s.weight}`;
+        paperSelect.appendChild(opt);
+      });
+      paperSelect.value = "munken";
+
+      const quoteInkPicker = document.getElementById("quoteInkPicker");
+      function renderQuoteInks() {
+        quoteInkPicker.innerHTML = "";
+        INKS.forEach(ink => {
+          const selected = quoteState.inks.includes(ink.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ink-choice" + (selected ? " selected" : "");
+          btn.innerHTML = `<span class="swatch-dot" style="background:${ink.hex}; width:11px; height:11px;"></span><span>${ink.name}</span>`;
+          btn.addEventListener("click", () => {
+            if (selected) {
+              if (quoteState.inks.length > 1) {
+                quoteState.inks = quoteState.inks.filter(id => id !== ink.id);
+              }
+            } else if (quoteState.inks.length < 4) {
+              quoteState.inks.push(ink.id);
+            } else {
+              quoteState.inks.shift();
+              quoteState.inks.push(ink.id);
+            }
+            renderQuoteInks();
+            updateQuote();
+          });
+          quoteInkPicker.appendChild(btn);
+        });
+        document.getElementById("inkCountLabel").textContent = String(quoteState.inks.length);
+      }
+
+      function syncQuoteControls() {
+        document.querySelectorAll("#methodCards .option-card").forEach(c => {
+          c.classList.toggle("selected", c.dataset.method === quoteState.method);
+        });
+        document.querySelectorAll(".qty-presets .pill-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.qty) === quoteState.qty);
+        });
+        renderQuoteInks();
+      }
+
+      function renderMiniProof(stock) {
+        const wrap = document.getElementById("miniProofArt");
+        const shapes = quoteState.inks.map((id, idx) => {
+          const hex = getInk(id).hex;
+          if (idx === 0) return `<circle cx="28" cy="36" r="18" fill="${hex}" opacity="0.88" style="mix-blend-mode:multiply"/>`;
+          if (idx === 1) return `<rect x="24" y="24" width="28" height="34" fill="${hex}" opacity="0.85" style="mix-blend-mode:multiply"/>`;
+          if (idx === 2) return `<polygon points="14,68 54,68 34,34" fill="${hex}" opacity="0.85" style="mix-blend-mode:multiply"/>`;
+          return `<line x1="10" y1="74" x2="56" y2="74" stroke="${hex}" stroke-width="5" style="mix-blend-mode:multiply"/>`;
+        }).join("");
+
+        wrap.innerHTML = `<svg viewBox="0 0 66 82" width="66" height="82"><rect width="66" height="82" fill="${stock.color}"/>${shapes}</svg>`;
+      }
+
+      function updateQuote() {
+        const formatSel = document.getElementById("formatSelect");
+        const formatOpt = formatSel.options[formatSel.selectedIndex];
+        const formatMult = Number(formatOpt.dataset.mult || 1);
+        const stock = getStock(paperSelect.value);
+        const inkCount = quoteState.inks.length;
+        const qty = quoteState.qty;
+
+        // Pricing model
+        const setupPerLayer = quoteState.method === "risograph" ? 24 : quoteState.method === "letterpress" ? 68 : 85;
+        const runRate = quoteState.method === "risograph" ? 0.08 : quoteState.method === "letterpress" ? 0.24 : 0.28;
+
+        const setupCost = Math.round(setupPerLayer * inkCount * (formatSel.value === "zine" ? 1.5 : 1));
+        const inkRunCost = Math.round(qty * inkCount * runRate * formatMult);
+        const paperCost = Math.round(qty * stock.costPerSheet * formatMult);
+
+        let finishCost = 0;
+        document.querySelectorAll('input[name="finish"]:checked').forEach(cb => {
+          finishCost += Number(cb.dataset.cost || 0);
+        });
+
+        const total = setupCost + inkRunCost + paperCost + finishCost;
+        const unit = (total / qty).toFixed(2);
+        const turnaround = quoteState.method === "risograph" ? "3–5 DAYS" : quoteState.method === "letterpress" ? "6–8 DAYS" : "7–10 DAYS";
+
+        document.getElementById("qtyDisplay").textContent = `${qty.toLocaleString()} copies`;
+        document.getElementById("turnaroundBadge").textContent = turnaround;
+        document.getElementById("summaryTitle").textContent = `${quoteState.method.charAt(0).toUpperCase() + quoteState.method.slice(1)} • ${formatOpt.text.split(" (")[0]}`;
+        document.getElementById("summaryPaper").textContent = `${stock.name} (${stock.weight})`;
+        document.getElementById("summaryInks").innerHTML = quoteState.inks.map(id => {
+          const ink = getInk(id);
+          return `<span style="background:${ink.hex}" title="${ink.name}"></span>`;
+        }).join("");
+
+        document.getElementById("lineInkCount").textContent = String(inkCount);
+        document.getElementById("lineQty").textContent = qty.toLocaleString();
+        document.getElementById("lineSlot").textContent = quoteState.slot.split(" (")[0];
+        document.getElementById("costSetup").textContent = `$${setupCost}`;
+        document.getElementById("costInk").textContent = `$${inkRunCost}`;
+        document.getElementById("costPaper").textContent = `$${paperCost}`;
+        document.getElementById("costFinish").textContent = `$${finishCost}`;
+        document.getElementById("totalPrice").textContent = `$${total.toLocaleString()}`;
+        document.getElementById("unitPriceLabel").textContent = `$${unit} / piece`;
+
+        renderMiniProof(stock);
+      }
+
+      document.querySelectorAll("#methodCards .option-card").forEach(card => {
+        card.addEventListener("click", () => {
+          quoteState.method = card.dataset.method;
+          syncQuoteControls();
+          updateQuote();
+        });
+      });
+
+      document.getElementById("formatSelect").addEventListener("change", updateQuote);
+      paperSelect.addEventListener("change", updateQuote);
+
+      const qtyRange = document.getElementById("qtyRange");
+      qtyRange.addEventListener("input", () => {
+        quoteState.qty = Number(qtyRange.value);
+        document.querySelectorAll(".qty-presets .pill-btn").forEach(b => {
+          b.classList.toggle("active", Number(b.dataset.qty) === quoteState.qty);
+        });
+        updateQuote();
+      });
+
+      document.querySelectorAll(".qty-presets .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          quoteState.qty = Number(btn.dataset.qty);
+          qtyRange.value = quoteState.qty;
+          document.querySelectorAll(".qty-presets .pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          updateQuote();
+        });
+      });
+
+      document.querySelectorAll('input[name="finish"]').forEach(cb => cb.addEventListener("change", updateQuote));
+
+      document.querySelectorAll("#slotGrid .slot-option").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#slotGrid .slot-option").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          quoteState.slot = btn.dataset.slot;
+          updateQuote();
+        });
+      });
+
+      document.getElementById("quoteForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const nameInput = document.getElementById("clientName");
+        const emailInput = document.getElementById("clientEmail");
+        const confirmBox = document.getElementById("bookingConfirm");
+        const ticketNo = document.getElementById("ticketNumber");
+        const confirmMsg = document.getElementById("confirmMessage");
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+
+        if (!name || !email || !email.includes("@")) {
+          confirmBox.classList.add("show");
+          confirmBox.style.background = "rgba(241, 80, 96, 0.16)";
+          ticketNo.textContent = "MISSING DETAILS";
+          confirmMsg.textContent = "Please enter your name/studio and a valid email so we can send your separation proof.";
+          (!name ? nameInput : emailInput).focus();
+          return;
+        }
+
+        const randId = Math.floor(1000 + Math.random() * 9000);
+        const totalTxt = document.getElementById("totalPrice").textContent;
+        confirmBox.classList.add("show");
+        confirmBox.style.background = "rgba(0, 169, 92, 0.14)";
+        ticketNo.textContent = `TICKET #OP-${new Date().getFullYear()}-${randId} • SLOT HELD`;
+        confirmMsg.textContent = `Thanks, ${name}! We’ve reserved the ${quoteState.slot} press window (${totalTxt} est.) and queued a file-upload checklist for ${email}.`;
+      });
+
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      renderQuoteInks();
+      updateQuote();
+    })();
+  </script>
+</body>
+</html>

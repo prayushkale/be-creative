@@ -1,6 +1,6 @@
 ---
 name: be-creative
-description: Use when the user explicitly asks to be creative or signals anti-template, award-caliber originality—such as revamping a generic website to Awwwards or CSS Design Awards caliber, writing a never-seen-before short video, or breaking standard AI defaults on a new project. Do not use for routine bug fixes, standard CRUD forms, or utilitarian tasks.
+description: Use when the user explicitly asks to be creative or signals anti-template, award-caliber originality—such as revamping a generic website to Awwwards or CSS Design Awards caliber, writing a never-seen-before short video or campaign, or breaking standard AI defaults on a new project. Do not use for routine bug fixes, standard CRUD forms, or utilitarian tasks.
 ---
 
 # Be Creative
@@ -31,10 +31,10 @@ AI agents default to statistical averages: predictable category templates, cross
 
 ## Adaptive Mode Router & Workflow Precedence
 
-Select the operating mode from active skills and user intent before doing anything else:
+Select the operating mode from active skills and user intent before doing anything else (*tie-breaker:* if the user asks for options, ideas, or a revamp direction without demanding immediate production output, run **Diverge-First**; if they ask to build, write, or ship the artifact now, run **Autonomous**):
 
 ### 1. Co-Loaded with a Workflow-Owning Skill *(Highest Precedence)*
-- When another planning or execution skill is active (`brainstorming`, `web-craft-studio`, `impossible-site`, `hyperframes`, `onetake`, etc.), **never insert a second competing approval pause.**
+- When another planning, design, frontend, or video-production skill is active (e.g., `brainstorming` or a dedicated build/studio workflow skill), **never insert a second competing approval pause.**
 - Feed your anti-template framing, contrasting directions, and originality critique directly into that skill's existing planning or ideation turn.
 - Defer technical build, asset, and QA mechanics to the active execution skill without fighting its contract.
 
@@ -67,6 +67,7 @@ Before generating a single idea, explicitly name—and forbid—both layers of s
    - *Prestige Editorial Monoculture:* warm cream/vellum paper (`#F5F2EB` / `#F3F1EA`) + dot-eyebrow pill (`● CATEGORY`) + hairline Swiss drafting grid + vermilion/terracotta/brass/Teenage Engineering tropes + decorative city clocks/fake telemetry + `"No X. No Y. Just Z."` copy + lazy `"evil phone → serene hardware"` ad arcs.
    - *Dark Technical Console & Chalk-Cobalt Monocultures:* near-black ground (`#0B0D12`) with thin-bordered Canvas box + top-right boxed toggle (`SOUND: OFF` / `MODE`) + 4-tab bottom switcher bar; OR cool chalk-white + cobalt/chartreuse + asymmetric numbered ledger + dark slider-lab stack repeated across unrelated sites.
    - *Standalone Headline Tell (Universal Ban):* Never highlight a single word inside a display headline with an italic slant or contrasting accent color (e.g., `We craft X into *Y.*`).
+   - *Earned-Exception Guardrail:* If the user's explicit brand guidelines require dark mode, warm paper, or a specific palette, honor their brief—quarantine the cliché *layout/copy tropes* and direct the creative leap into structure, interaction, and framing instead.
 3. **Inherited Category Invariants:** Name 3–5 unspoken structural rules of the format (top horizontal navbar, boxed centerpiece frame, 2-column hero split, 4-act agency stack, chronological explainer order) and mark **at least two** for deletion or inversion before ideating.
 
 ### Step 2: Reframe the Problem Space (Box, Defectology & Frame)
@@ -96,7 +97,7 @@ Select under **promotion framing** first (*"What unforgettable impression does t
 2. **Bare-Sketch Originality vs. Inspiring Set:** Strip surface styling—does the underlying structure clearly depart from the top 5 exemplars in this category?
 3. **Contextual Appropriateness & Anti-Gimmick Law:** Does every bold move, interaction, or Canvas/motion effect reveal a structural truth of the subject and sharpen user comprehension—zero random weirdness?
 4. **Holistic Arc & Zero Orphan Beats:** Does the full piece have unmistakable rhythmic contrast, zero cross-model AI copy tics, and zero unmotivated filler sections or shots?
-5. **Post-Execution Reality & Responsive Craft (Closing the Ideation–Execution Gap):** Re-audit the *actual built artifact* (not the pitch): did execution keep the radical premise intact? For websites: enforce zero horizontal overflow at `1440×900` desktop and `390×844` mobile (`min-width: 0` on grid/flex children, single-column stacking `< 768px`, at most 2 compact header items on mobile, never `nowrap` long labels or `position: absolute` graphics overlapping buttons/copy), `>= 4.5:1` body contrast, clear 2-second orientation, and working interactive controls.
+5. **Post-Execution Reality & Craft (Closing the Ideation–Execution Gap):** Re-audit the *actual built artifact* (not the pitch): did execution keep the radical premise intact? For websites: enforce zero horizontal overflow at `1440×900` desktop and `390×844` mobile (`min-width: 0` on grid/flex children, single-column stacking `< 768px`, at most 2 compact header items on mobile, never `nowrap` long labels or `position: absolute` graphics overlapping buttons/copy), `>= 4.5:1` body contrast, clear 2-second orientation, and working interactive controls. For scripts, copy, or product specs: verify spoken pacing and rhythmic contrast, strip every buzzword, and confirm a first-time reader grasps the sharp hook within 10 seconds.
 
 ---
 
@@ -108,7 +109,7 @@ Keep this core file active; open the targeted reference deck whenever its trigge
 |---|---|
 | Concrete idea-generation moves, contradiction solvers, morphological matrix, or breaking a deadlock | [references/operators.md](references/operators.md) |
 | Diagnosing LLM/human homogenization, breaking Tier-1/Tier-2 fixation, or resetting a repetitive session | [references/anti-homogenization.md](references/anti-homogenization.md) |
-| Translating creative thinking into **Awwwards-caliber web design**, **short video scripts**, or **product concepts** | [references/domain-lenses.md](references/domain-lenses.md) |
+| Translating creative thinking into **Awwwards-caliber web design**, **short video scripts**, **product concepts**, or **campaigns & copy** | [references/domain-lenses.md](references/domain-lenses.md) |
 
 ---
 

@@ -79,3 +79,19 @@ When inventing new products, features, onboarding flows, or strategic concepts:
 3. **Zero-Tooltip 60-Second Onboarding Ritual:** Teach the entire product via one immediate, emotionally rewarding real action on the user's own material.
 4. **Topology Over Administrative Clutter:** Strip counters, unread badges, folder trees, and settings walls; visualize hidden *relationships and tensions* directly.
 5. **Native Sensory Identity:** Derive physical feel, pacing, and aesthetic world strictly from the subject's domain—never recycling generic dark-glass dashboards or warm-paper bookbinder aesthetics unless genuinely earned.
+
+---
+
+## 4. Writing, Campaigns & Pitch Narratives
+
+Standout copy, launch posts, essays, and pitch decks earn attention through an unmistakable point of view and concrete texture—never smooth corporate symmetry.
+
+### Quarantine AI Prose Slop
+- **Banned Defaults:** Throat-clearing openers (*"In today's fast-paced world…"*), breathless empty adjectives (*"revolutionary," "seamless," "reimagined," "unlock," "elevate," "game-changer"*), faux-profound parallelism (*"It's not about X. It's about Y."* / *"No X. No Y. Just Z."*), and symmetrical 3-bullet feature summaries.
+
+### High-Leverage Narrative Moves
+1. **Concrete Opening Anchor:** Open on a sharp physical observation, a real numbers-backed friction, or a startling contrarian thesis in sentence 1—zero warm-up paragraph.
+2. **Test of Substitution:** If a direct competitor could swap their logo onto your headline, positioning statement, or deck arc without changing a word, kill it and re-derive from a truth unique to this subject.
+3. **Rhythmic & Conceptual Contrast:** Alternate concrete granular specifics with terse structural turns; replace polite neutrality with a clear, falsifiable stance.
+4. **Show the Mechanism, Not the Claim:** Replace abstract promises (*"10× faster workflow"*) with the exact vivid scenario or artifact that makes the claim self-evident.
+5. **10-Second Comprehension & Read-Aloud Audit:** Cut filler until every sentence earns its breath; verify a cold reader grasps the premise and stakes within 10 seconds.
