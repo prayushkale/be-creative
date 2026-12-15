@@ -1,87 +1,83 @@
-# Anti-Homogenization & Fixation Countermeasures
+# Anti-Homogenization
 
-Why smart humans and frontier LLMs converge on boring, predictable outputs—and the exact operational moves that break the lock.
+Read this against a draft or pitch. For an existing piece under critique, use that piece as the draft. Do the cold look and write the reverse Forecast before reading the examples.
 
----
+## 1. Compare a set
 
-## 1. Prepotent-Response Inhibition & The Path of Least Resistance
+A polished piece can look original in isolation. Put it beside other directions, recent work on unrelated briefs or, failing those, the existing work and the frozen Forecast.
 
-Given an open-ended creative brief, both human memory and neural language models immediately retrieve the **highest-probability ("prepotent") exemplar** of the category and copy its structural invariants (*Path of Least Resistance*).
+1. **Hide the subject.** Reduce each to a thumbnail strip, a sequence of verbs, a beat map or a record of actions and results. Remove names, palette, production value and flattering descriptions.
+2. **Compare the skeletons.** Where does attention go? Who acts, how and for what reward? What changes in the middle? How does it feel to be addressed? Match actions by effect, even when the controls differ.
+3. **Swap the material.** If another subject drops straight in, locate the first decision that should have been different. Change what drives the piece there. Follow the change into the dullest part.
+4. **Check the brief.** Preserve deliberate family resemblance, fixed brand traits, useful conventions and approved choices. Judge variations by the differences promised. Across unrelated briefs, require a reason specific to each for any repeated structure or peak.
 
-- **Websites:** Ask for a furniture workshop site → the model retrieves "editorial agency portfolio" and preserves every invariant (top nav, eyebrow pill, left serif headline, right text card with 2 buttons, bottom metric strip).
-- **Short video:** Ask for a kitchen-tool launch film → the model retrieves "cluttered loud world bad → calm minimal gadget good."
-- **Products:** Ask for a recipe organizer → the model retrieves "inbox list + tag sidebar + AI summary button."
+## 2. The Three Waves
 
-### Countermeasure: Multi-Tier Explicit Quarantine Before Ideation
-Before generating a single concept, explicitly name and forbid **all** prepotent default layers:
-1. **Tier-1 Default Slop:** Dark-mode purple/cyan gradient SaaS hero, centered sans headline, 3-column icon cards, symmetrical bento grid, grayscale logo wall, stock hype video montage, folder-list app.
-2. **Tier-2 & Emerging AI Monocultures:** The instant Tier-1 is banned, models collapse across unrelated briefs into predictable backup attractors:
-   - *Prestige Editorial Slop:* warm cream/vellum paper (`#F5F2EB` / `#F3F1EA`) + rounded dot-eyebrow pill (`● CATEGORY`) + hairline Swiss drafting grid + vermilion/terracotta/brass accents + Teenage Engineering / Dieter Rams nods + decorative city clocks / fake telemetry + `"No X. No Y. Just Z."` copy.
-   - *Dark Console & Chalk-Cobalt Slop:* near-black ground (`#0B0D12`) with thin-bordered Canvas box + top-right toggle + 4-tab bottom bar; OR cool chalk-white + cobalt/chartreuse + asymmetric numbered ledger + dark slider lab recycled across unrelated sites.
-   - *Standalone Headline Tell (Universal Ban):* Never spotlight one word of a display headline with an italic slant or accent color.
-   - *Earned-Exception Guardrail:* If explicit user brand guidelines require a dark ground, warm paper, or fixed brand colors, honor the user's constraints and break the inherited structural, spatial, and interaction defaults instead.
-3. **Structural Invariant Deletion:** List 4–5 invisible invariants of the category and explicitly delete or invert **at least two** before sketching.
+Treat these as warning signs. The third wave is the one to check hardest when you've already tried to escape the first two.
 
----
+| | First wave: default | Second wave: tasteful | Third wave: "original" |
+|---|---|---|---|
+| **Sites** | Centred headline, glow or gradient, two buttons, three cards or a bento grid, logo strip | Cream paper, serif headline with one italic or coloured word, dotted label above it, hairlines. Or near-black, thin boxes, terminal type | Copy on one side, framed live simulation of the subject on the other, a slider, a numbered selector, a strip of readings, wordmark left, one boxed button right |
+| **Apps** | Sidebar, search, metric cards, table, sparkle-icon assistant drawer, tooltip tour | Calm and empty, one accent colour, command palette, large friendly empty state | One named gesture on a spatial canvas, everything has weight and snap, proud list of what was removed |
+| **Short film** | Feature montage, synth, whooshes, "introducing" | Noisy phone life against one calm object, whispered voiceover | Locked camera, extreme close-ups of materials, foley only, sudden silence, title card |
+| **Long film** | Welcome-back intro, talking head, stock footage matching each noun | Ominous cold-open question, drone shots, slow piano | Archive texture, chapter cards, a narrator who returns to the first line |
+| **Prose** | "In today's world", hype adjectives, tidy threes | Clipped declaratives, "it's not X, it's Y" | Sensory first sentence, catalogue of odd specifics, quiet aphorism at the end |
+| **Brands** | Geometric sans, gradient, "X made simple" | Serif wordmark, earth tones, "quietly" | Invented rituals, private vocabulary, archive numbering, colours named after minerals |
+| **Games** | Genre clone with a new skin | Cosy pastel or wistful pixels with lo-fi | One mechanic as a metaphor for grief |
 
-## 2. Empirical LLM Homogenization, RLHF Collapse & Artificial Hivemind
+A cluster of matches is a reason to investigate. Cover the styling and try the plain alternative. If the only loss is that it looks less “creative”, go back to RULE and change the underlying choice.
 
-Large-scale empirical benchmarks of generative AI creativity expose four specific machine failure modes that human-only advice misses:
+**Check the escape too.** Have you traded one habit for another? Confessions, refusal to interact, deliberate awkwardness and compulsory twists can all become defaults. Ask which detail from this brief made that choice necessary. Try an unrelated treatment of the same detail before accepting a familiar trick.
 
-1. **Severe Diversity Collapse (`g = -0.86`):** Across 28 studies, human+AI collaboration modestly raises average polish while inflicting a massive collapse in idea diversity.
-2. **RLHF Polishing Bias:** Feedback-tuned models converge on shared lexical and structural priors far more tightly than unaligned base models—prematurely sanding off strange, high-ceiling ideas into smooth corporate prose and safe layouts.
-3. **Artificial Hivemind & Intra-Session Fixation:** Different frontier models mirror one another tightly on open-ended prompts, and within a single session a model samples repeatedly from the same narrow semantic neighborhood. Simply raising temperature does *not* fix structural homogeneity.
-4. **Elaboration Masquerading as Originality:** LLMs score high on surface *Elaboration* (dense CSS, rich prose, decorative micro-specs) while lagging severely in true structural *Originality*.
+## 3. Small tells
 
-### Countermeasures
-- **Isolate Raw Structural Concepts Before Polishing:** Lock the bold structural premise in 1–2 stark sentences *before* letting writing or styling instincts beautify it.
-- **Partition the Knowledge Space Orthogonally:** When generating 2–3 contrasting directions, force each candidate into a non-overlapping structural metaphor, material world, and interaction mechanic (Morphological Matrix)—never variations of one starting trope.
-- **Strip Cross-Model Idiosyncrasies:** Hunt and delete baked-in AI tics (`"No X. No Y. Just Z."`, `"reimagined"`, `"seamlessly"`, `"quiet luxury"`, throat-clearing intros, fake precision telemetry).
-- **Audit Expressive Range Across Projects:** Never reuse the same spatial trick or palette family across unrelated briefs.
+For each match, name the job it does. Keep it if the job is real, including accessibility, continuity and explicit requests. Otherwise try the repair and judge the result. Automatically doing the opposite starts the next wave.
 
----
+| Tell | Question or repair |
+|---|---|
+| Tiny uppercase monospaced labels everywhere | What needs that precision? Read a whole section at actual size. |
+| Sections numbered 01, 02, 03 | Who needs to follow or refer to that order? |
+| A strip of three or four statistics | Which one changes someone's mind? Put it at the point of doubt. |
+| Coordinates, city clocks, version numbers, live readings | Remove them. Can anyone still make the same decision? |
+| One italic or coloured word in the headline | Read it without emphasis. Does the sentence still land? |
+| Tinted neutrals with one signal accent | Try a different proportion of the same colours. Which tells the eye where to go? |
+| Every section built label, headline, paragraph, visual | Let the content that least fits the pattern dictate its own shape. |
+| Everything fades up on entry | Make the page instantly present. Restore only motion that carries information, timing or feeling. |
+| “The Adjective Noun” as a title | Try the plain name or words someone in the piece would actually use. |
+| Repeated negations and tidy threes | State the claim once and show the evidence. |
+| Characters who speak in finished sentences | Let them interrupt, mishear or pursue separate conversations. |
+| A final moral or a caption explaining the joke | Cut it. If the point disappears, try changing the setup. Preserve access captions. |
+| A crescendo, pause and reveal at every transition | Listen or watch without the build-up. Which arrival merits the wait? |
+| Impressive generated detail, vague relationships | Trace a hand to its object, a shadow to its source, a reaction to its cause. |
+| Praise, figures, clients or quotations without a source | Verify, clearly label illustrative material or remove. |
 
-## 3. Novelty Search & Creative Adversarial Tension (CAN)
+## 4. Where the idea leaks out
 
-Optimizing directly for conventional conversion or "tasteful polish" during early ideation traps search in **deceptive local optima** (boring, safe templates).
+| Place | What happens | Repair |
+|---|---|---|
+| Contract to plan | RULE shrinks to a theme or a look | Restore the actual instruction and the decision it predicts. |
+| First part to second | The opening is bespoke and the rest is stock | Find the first part that could belong to any competitor. Apply the middle or dullest FORCES entry there. |
+| Design to components | Library parts quietly choose the layout | Specify the behaviour and proportions before selecting the component. |
+| Fixing bugs | The unusual part breaks first and gets dropped | Repair the unusual part. If impossible, preserve its effect by another means. |
+| Long sequences | Scenes three to eight become a list | Try joining them with “so” or “but”. For non-narrative work, identify what each repetition lets you perceive. |
+| Repeated use | A delightful first encounter becomes a toll | Shorten the route on return. Keep the useful consequence. |
+| Long builds | The opening has a voice and the middle reverts to polite explanation | Put the opening and a late passage together. Carry a cue across in pacing, gesture or diction. |
+| Feedback | “Cleaner” gets answered with the category average | Locate the obstruction and remove it. Recheck the approved effect. |
+| Final polish | The revealing imperfection disappears | Compare the rough and finished versions at the same point. Restore what made the difference. |
+| Handoff | The next maker tidies away a deliberate oddity | Identify it, what it does and what would count as breaking it. |
 
-### Countermeasures
-- **Novelty Search During Exploration:** Temporarily suspend conversion/polish rubrics in Open Mode and reward *structural/behavioral difference alone*—collecting surprising "stepping-stone" concepts before evaluating utility.
-- **CAN Dual Objective at Convergence:** Optimize survivors on two simultaneous forces: **maximize stylistic deviation from established category norms** while **staying firmly inside high domain craft and legibility**.
+## 5. Blind spots as a judge
 
----
+- **A fluent reason feels like evidence.** Point to the frame, line, sound, state or action where someone could notice the idea unaided. If the explanation has to accompany it, test a clearer version.
+- **You remember what was meant.** Check what the work actually promises before the payoff. Could someone reasonably take away the opposite? Repair the first misleading cue.
+- **You mistake unfamiliar for unclear.** Name the task or meaning that's lost. If nothing is lost except familiarity, keep the departure.
+- **You tested it on tidy content.** Try a long name, forty items, a bad photo, an interruption or someone arriving halfway through. Watch for the rule breaking first.
+- **You favour the easy defence.** Name what the bold version would break. If the answer is only a feeling, compare rough versions at the same scale.
+- **You can always find three small flaws.** Imagine the piece failed despite perfect finishing. Which decision would you reverse first? Test that alternative before polishing.
 
-## 4. Neural Network Switching (DMN ↔ ECN) & The Serial-Order Effect
+## 6. Getting out of a groove
 
-Neuroscience and divergent-thinking studies show that breakthrough ideation requires **dynamic coupling between two networks**: the Default Mode Network (DMN: spontaneous remote association) and the Executive Control Network (ECN: inhibiting prepotent clichés and evaluating fit).
-
-- **Serial-Order Curve:** Ideas #1–#5 are dominated by automatic heuristic recall. True model-shifting originality emerges *later* in the sequence once ECN actively suppresses obvious responses.
-- **The "Be Creative" Instruction Trap:** Simply intending to "be creative" raises originality *only* when paired with active suppression of high-frequency familiar associations.
-
-### Countermeasures
-- **Mandatory Cache-Flush:** Never build or pitch idea #1. Name concepts #1–#3 in 5 words each solely to flush obvious recall, then generate ideas #4–#8 using distant cues or rule drops.
-- **Strict Two-Chamber Switching:** Protect DMN/Open Mode from premature ECN judgment ("ugly babies" die if critiqued too early), then unleash full ECN/Closed Mode rigor on craft, contrast, and usability.
-- **Perspective Reset (Incubation Equivalent):** When stuck, switch modality or level of abstraction (e.g., rewrite a visual problem as pure sound or physical choreography) to let the fixed mental set decay.
-
----
-
-## 5. Design Fixation, Sunk-Cost Lock-In & SIAM Cue-Switching
-
-Exposure to an existing webpage or "best practices" checklist induces **Design Fixation** (unconsciously cloning anchor flaws), amplified by the **Knowledge Paradox** (expert habits build invisible walls) and **sunk-cost lock-in** (polishing a weak prototype too early makes you defend it).
-
-### Countermeasures
-- **Blind-First Ideation & Zero-Based Element Audit:** On a revamp, invent 2–3 structural frames from raw subject physics *before* mapping old sections; force every inherited element (navbar, subhead, cards) to re-earn its existence or get cut.
-- **Disposable Low-Cost Sketching:** Compare stark structural skeletons (*"getting the right design"*) before investing high-effort code (*"getting the design right"*).
-- **SIAM Cue-Switching on Repeat:** The instant 2–3 consecutive ideas share a structural skeleton ("cognitive failure"), abandon that semantic neighborhood immediately and jump to an unrelated domain.
-- **Imitate Method, Never Output:** Never clone an Awwwards winner's surface look; reverse-engineer the *constraint or question* that produced it, and apply that rigor to your own subject.
-
----
-
-## 6. Closing the Ideation–Execution Gap & Defying Safe-Middle Averaging
-
-Empirical LLM studies document a sharp **ideation–execution gap**: concepts that sound thrilling in a pitch frequently collapse back into ordinary templates once translated into HTML/CSS, scripts, or specs. Meanwhile, trying to please conflicting goals produces timid **safe-middle averaging**.
-
-### Countermeasures
-- **Defy the Crowd & Engineer Productive Asynchrony:** Audit the category's *Inspiring Set* (the 5 most overused tropes today) and steer into undervalued territory; introduce controlled friction between dimensions rather than polite uniformity.
-- **Hold Polarity Over Compromise:** Name the brief's central contradiction and invent one coherent mechanism that satisfies *both* poles.
-- **Post-Execution Bare-Originality Re-Audit:** After building the actual artifact, strip away all decorative polish mentally—confirm the *built structure itself* still carries the radical premise and passes promotion-framed surprise *plus* prevention-framed usability.
+- **Change the medium of thought.** Draw what you were describing. Say aloud what you were drawing. Turn a layout into a running order or a scene into a floor plan.
+- **Put the reference away.** Keep the constraints and the relationships you learned. Sketch from those, then reopen the original to check what you preserved and what you copied by reflex.
+- **Bring in something from outside.** Work with a real document, recorded phrase, tool, offcut or sample from the subject's world. Let one stubborn detail overrule the plan.
+- **Retire your best trick for one attempt.** If the idea vanishes with it, find another way to produce the effect before choosing the stronger version.

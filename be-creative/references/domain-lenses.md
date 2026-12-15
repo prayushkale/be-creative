@@ -1,97 +1,131 @@
-# Domain Lenses: Translating Creativity into Standout Craft
+# Domain Lenses
 
-Apply the core creative engine (`SKILL.md`) to concrete mediums without falling into category templates or canned visual tropes.
+Read the common checks and the sections that apply. Combine them for mixed work. A generated film needs the film and generation sections. For an unfamiliar medium, start with the last section.
 
----
+## 1. Common checks
 
-## 1. Web Design & Interactive Experiences *(Primary — Awwwards / CSS Design Awards Bar)*
+- **Design backwards from the encounter.** At actual scale, speed and distance, what leads the eye, ear or hand? Remove the strongest competing cue and compare.
+- **Shape attention.** Lay out the whole sequence, path or family. Mark where pressure builds, holds and releases. Break accidental sameness. Keep repetition that teaches a pattern or makes a deviation felt.
+- **Earn the effect.** Try the plain version beside it. Keep what changes understanding, feeling or action. Where possible let people experience the proof.
+- **Track the joins.** At every transition, what must carry over? Check the cut, link or handoff with both sides present.
 
-Award-winning sites are never "normal layouts with fancier CSS." They reframe what a webpage *is* for that exact subject, execute one unmistakable experiential spine, and remain effortless to read, navigate, and use on both desktop and mobile.
+**Floor** means minimum checks for delivery. Run those that apply to the artifact you were asked to produce. For a pitch, plan or script, test the decisions on paper and identify any critical production test still owed. For a build, inspect the final output after export or integration.
 
-### A. Quarantine Both Tiers of Web Slop Before Writing Code
-- **Tier-1 Default AI Web Slop (Banned):**
-  - Centered SaaS hero + dark purple/cyan radial glow + glassmorphic badges.
-  - Generic sans-serif headline + 2 side-by-side pill buttons + floating blurred dashboard mockup.
-  - 3-column icon-feature grid + symmetrical bento box + grayscale logo wall + testimonial carousel + bloated 4-column link footer.
-- **Tier-2 & Emerging AI Web Monocultures (Also Banned as Default Reflexes):**
-  - *Prestige Editorial Slop:* Warm cream/vellum (`#F5F2EB` / `#F3F1EA`) + dot-eyebrow pill + hairline Swiss drafting grid + vermilion/brass/Dieter Rams nods + fake city clocks/telemetry on a re-skinned 2-column hero.
-  - *Dark Console & Chalk-Cobalt Formula Slop:* Near-black ground (`#0B0D12`) with thin-bordered Canvas panel + top-right boxed toggle (`SOUND: OFF`) + 4-tab bottom bar; OR repeating the exact same *Cool Mineral Chalk + Cobalt/Chartreuse + Asymmetric Numbered Ledger + Dark Slider Lab* 4-act webpage skeleton across unrelated projects.
-  - *Standalone Headline Tell (Universal Ban):* Never italicize or color-highlight a single word inside a display headline (`We turn X into *Y.*`).
-- **Cross-Project Anti-Hivemind Rule:** Never reuse the same whole-page skeleton, chromatic family, or interaction archetype across unrelated briefs. Match polarity, palette, and architecture organically to the subject's world—choosing freely across **raw sunlit earth/stone/ochre, high-saturation poster color planes, monochrome print broadsheets, deep marine/forest/mineral darkrooms, architectural concrete, or tactile gallery white** so two different sites feel directed by two completely different studios.
+## 2. Websites and interactive pages
 
-### B. Whole-Page Structural Archetypes *(Pick One Native to the Subject — Never Repeat One Formula)*
+- Sketch the whole page as a strip of thumbnails. Choose what leads each view and how the eye gets to the next. Replace copy and images with blocks. Can you still see the argument in the proportions?
+- Decide which images the idea needs before choosing how to make them. Inspect actual crops, type, art and copy together. Let a subject's edge, gesture or sightline decide where words go.
+- Set type using the longest real heading and the densest paragraph. Tune size, line breaks, weight and spacing at both extremes. Start around 45–75 characters per line for sustained reading. Check fallback fonts.
+- Set colour proportions before choosing hues. Check hierarchy in greyscale and preserve meaning without colour.
+- Make an interaction earn its cost. What can a visitor learn, change or enjoy by acting? Show the invitation and consequence. Keep the main path usable without hover, precision dragging or waiting for an entrance animation.
+- Compose separately for the thumb. Preserve what makes the page worth visiting when the wide layout disappears.
 
-| Standard AI Web Pattern (Kill It) | Distinct Whole-Page Escape Archetypes |
-|---|---|
-| **Hero + 3-Card Grid + Logo Wall** | (a) **Full-Bleed Typographic Broadsheet:** monumental edge-to-edge editorial spreads, asymmetric column shifts, and bold chromatic polarity flips with zero boxed Canvas consoles; (b) **Horizontal Exhibition Filmstrip:** curated spatial rooms traversed laterally with crisp index controls and tactile depth; (c) **Direct-Manipulation Specimen Stage:** the page *is* a single focused physical/visual apparatus without tacked-on SaaS filler sections; (d) **Split-Aperture Monograph:** two contrasting live planes (e.g., archival specimen left, sculptural detail or live material response right) interacting cleanly on scroll or drag. |
-| **Top 5-Link Navbar + Right Pill Button** | (a) **Floating Corner Compass / Edge Chapter Rail**; (b) **Full-Bleed Directory Overlay** triggered by a single quiet mark; (c) **Minimal Two-Anchor Bar** (identity left, one decisive action right—zero extra boxes on mobile). |
-| **Decorative Background Canvas / Fake Metrics** | **Bespoke Cognitive Representation:** every procedural SVG, Canvas visual, or interactive parameter must directly reveal the subject's real physical or structural mechanism (e.g., kiln thermal glaze curves, tidal water-level geometry, mechanical watch escapement rhythm) and respond meaningfully to touch/pointer input. |
+**Floor for sites and applicable app screens**
+- [ ] Open actual captures at `1440×900` and `390×844`, including below the fold and a changed state. Sweep intermediate widths and zoom. Fix accidental scroll, clipping, overlaps and hidden focus. Check long labels, `min-width: 0` on flex/grid children, `box-sizing: border-box` and media bounds.
+- [ ] Check body text contrast of at least 4.5:1 and large text 3:1 over actual backgrounds. Aim for 44px touch targets. Verify names, keyboard order, visible focus, reduced motion and text alternatives.
+- [ ] Follow links, submit and recover in a safe test flow. Check refresh, console, failed requests and slow assets. Pause costly offscreen work.
 
-### C. Spatial, Typographic, Chromatic & Motion Craft
-1. **Design in Reverse from Viewport Geometry:** Treat `1440×900` desktop and `390×844` mobile as bespoke venues—never vertical Word documents.
-2. **Block Broad Mass & Value Planes First:** Establish commanding macro-composition, asymmetric negative space, and dominant light/dark value planes *before* styling borders or micro-details.
-3. **Epicenter-First Composition (Desktop AND Mobile):** Make the single defining visual or interactive centerpiece command the first screen on *both* viewports—on `390×844` mobile, never push the centerpiece and its primary control below 500px of prose.
-4. **Compression Progress in Interaction:** Aim for startling interactions whose internal logic becomes intuitively discoverable within 2 seconds (never zero-surprise predictability, never confusing random chaos).
-5. **Typography as Physical Architecture:**
-   - Drive dramatic scale tension (monumental display type via `clamp()` paired with razor-clean labels; kill timid medium gray marketing subheads and single-word colored headline tricks).
-   - Match typographic personality to the subject's world (high-contrast editorial serif, tight neo-grotesque, grotesque display, brutalist condensed, humanistic serif)—never recycle one default pairing across projects.
-6. **Subject-Derived Chromatic Worlds (Zero Canned Triplets):**
-   - Invent a bespoke palette straight from the subject's physical materials, geography, and lighting—never copy-pasting generic palettes from a preset list. Explore bold saturated grounds, deep natural pigments, raw daylight stone, or stark monochrome as the brief demands.
-   - Enforce strict readability contrast (`>= 4.5:1` body copy, `>= 3:1` display).
-7. **One Physical Law for Motion & Anti-Gimmick Rule:**
-   - Derive timing and transitions from the subject's real physics (tidal swell, kiln thermal settle, crisp mechanical escapement, heavy architectural stillness)—never generic `fade-up` on every block.
-   - Respect `prefers-reduced-motion` and pause off-screen `requestAnimationFrame` loops; cut any Canvas/SVG/3D flourish that doesn't reveal a structural truth flat layout cannot.
+## 3. Apps, software and tools
 
-### D. Pre-Ship Visual & Responsive QA Checklist *(Effectiveness Gate)*
-Originality drops to zero if the rendered page clips or overlaps. Enforce these concrete CSS mechanics across **the entire document** (hero AND below-the-fold sections):
-- [ ] **Zero Horizontal Overflow (`1440×900` AND `390×844`):** Global `*, *::before, *::after { box-sizing: border-box; }`, `min-width: 0` on every flex/grid child, and `max-width: 100%` on every Canvas, SVG, and table. Verify `document.documentElement.scrollWidth <= window.innerWidth` across all sections—never `white-space: nowrap` on long uppercase labels or spec rows.
-- [ ] **Mobile Header, Stacking & Above-the-Fold Discipline (`< 768px`):** Fit at most **2 compact controls** in a `390px` header row. Collapse multi-column grids, selector bars, and spec tables to **1 clean column**. Keep the visual centerpiece visible above the fold on mobile without `position: absolute` overlap behind buttons or copy.
-- [ ] **Fluid Sizing, Reduced Motion & 2-Second Orientation:** Use `clamp()` on display headings, verify `>= 4.5:1` body contrast, honor `prefers-reduced-motion`, pause off-screen Canvas loops, and synthesize rich self-contained Canvas/SVG/CSS visuals (zero broken external URLs).
+- Name the unit people work on, the decision they repeat and the outcome they keep. Change one of those relationships before decorating a dashboard.
+- Try first use with someone's actual kind of input. Let the first useful result teach the model. Name what brings them back and what state should survive.
+- Count actions, waits and context switches on the common path against the existing way. Remove ceremonial steps. Let experts skip instruction. Spend character on useful defaults, previews, feedback and recovery.
+- For invisible tools, design the input, response and diagnostic together. Can someone correct a bad request from the error alone?
 
----
+**Floor**
+- [ ] Trace input to saved, shared or exported result and back after reopening. Interrupt midway. Retry, undo and check for lost or duplicated work.
+- [ ] Try empty, crowded, invalid and slow or offline conditions. Run the fast path twice in succession. Preserve existing shortcuts and data contracts unless changing them is the point.
+- [ ] For a concept, walk through a concrete first and repeat use, a failure and what observation would disprove the benefit.
 
-## 2. Short Video, Launch Films & Kinetic Storytelling
+## 4. Short video and motion
 
-Great short films (15–60s) obey cinema, acoustic contrast, and surprise—never slide-deck logic.
+- Choose what changes for the viewer before choosing a look. Try the first frame as a still and the ending against it. Cut a shot that merely restates the previous one.
+- Time action, camera, on-screen words, voice and sound on separate tracks. Give sound a job the picture can't do. For motion graphics, key the poses that carry meaning, then shape acceleration, impact and breathing room.
+- Work in the intended frame. Stage the decisive action clear of captions, crops and platform controls.
 
-### Quarantine Short-Video Slop
-- **Banned Defaults:** Feature-list slideshow (*"Introducing X… Feature 1… Feature 2… CTA"*), corporate synth + whoosh transitions, lazy binary ad clichés (*"evil glowing smartphone → calm minimalist gadget"*), breathless hype VO (*"Revolutionary… seamless… reimagined"*), and `"No X. No Y. Just Z."` tagline formulas.
+**Floor**
+- [ ] Total the timeline including holds and overlaps. Time a spoken read with pauses and a separate reading of visible text. Check physical feasibility at speed, down to hands, props and camera position.
+- [ ] Inspect at playback speed and around cuts frame by frame. Test any loop seam. For muted feeds, watch silently, then check sound sync and caption timing.
 
-### High-Leverage Cinematic Moves
-1. **Frame-1 Arresting Premise:** Open *in medias res* with an unmistakable physical image, sonic shock, or spatial riddle within 1.5 seconds—zero logo intro, zero slow fade-in, zero setup preamble.
-2. **One Formal Conceit Governing Every Shot:** Lock the film to one strict structural rule held taut to the final frame:
-   - *Single continuous camera trajectory* transforming scale or revealing context.
-   - *Physical cause-and-effect cuts* (every cut actuated by an object's real motion or sound).
-   - *Diegetic typography* living physically inside the filmed world rather than floating over it.
-   - *Temporal or scale inversion* (24 hours in 4 seconds; microscopic detail pulling back to everyday scale).
-3. **Situation vs. Story (Miniature Dramatic Arc):** Never list features sequentially. Build a genuine perceptual turn: **Setup → Escalation / Complication → Surprising Reframe → Resonant Stillness**.
-4. **Sound & Dead Silence as Equal Architecture:** Use close-mic concrete Foley, acoustic space shifts, and *deliberate absolute silence* as structural punctuation—not wallpaper music beds.
-5. **Reincorporation Payoff & Zero Orphan Beats:** Bring back a minor visual or sonic motif from the first 5 seconds in a transformed, startling way in the final 5 seconds; cut any shot whose removal doesn't weaken the turn.
+## 5. Long video, documentary and film
 
----
+- Write the question that carries the piece. Place the strongest evidence against the first answer. What changes the stakes? What can the ending now mean that it couldn't at the start?
+- Card each scene with who wants what, what we see or hear and what changes. Rearrange the middle. If any order works, build consequence or a deliberate rhythm of contrast.
+- Track who knows what, screen direction, time, location and recurring details across cuts. Give the picture room to contradict the narrator.
+- For documentary, pair each claim with a source and available footage. Plan for a missing interview or access denied. Let contrary evidence change the edit.
 
-## 3. Products, Apps & General Creative Systems
+**Floor**
+- [ ] Time the rough cut or timed outline including silence, action and transitions. Use 150 spoken words per minute only as a first estimate.
+- [ ] Watch the middle without the opening. Find the moment that earns continued attention. Then check the whole arc, mix and captions.
+- [ ] Verify quotations in context. Distinguish observation, reconstruction, generated material and speculation wherever confusion could mislead.
 
-When inventing new products, features, onboarding flows, or strategic concepts:
+## 6. Generated images, video and media pipelines
 
-1. **Invert the Emotional Root Failure:** Diagnose *why* existing tools fail psychologically (backlog guilt, blank-page dread, cold-start inertia, performative busywork) and invert the category's premise rather than bolting on AI summaries or folders.
-2. **One Signature Core Mechanic (Epicenter):** Breakout products are remembered for **one unmistakable interaction** that makes the mental model obvious on first touch—not ten tidy sidebar features.
-3. **Zero-Tooltip 60-Second Onboarding Ritual:** Teach the entire product via one immediate, emotionally rewarding real action on the user's own material.
-4. **Topology Over Administrative Clutter:** Strip counters, unread badges, folder trees, and settings walls; visualize hidden *relationships and tensions* directly.
-5. **Native Sensory Identity:** Derive physical feel, pacing, and aesthetic world strictly from the subject's domain—never recycling generic dark-glass dashboards or warm-paper bookbinder aesthetics unless genuinely earned.
+- Decide what must match, what can vary and what would disqualify a take. Choose reference material you're authorised to use. Specify framing, light, spatial relationships, subject details and intended crop. For motion, add start pose, action, camera path and end state.
+- Within the allowed budget, prove the hardest shot or transition first. Compare small variants that change one consequential choice. Select by fit in sequence. Keep a useful accident if it strengthens the rule.
+- Carry accepted frames, references or masks forward where supported. Track identity, proportions, light direction, eyelines and object state across shots. Isolate repairs. Composite exact lettering and marks when fidelity matters.
+- Keep inputs, prompt, model/version, supported settings and selections together for revisions. A seed alone can't guarantee a match.
 
----
+**Floor**
+- [ ] Inspect the batch side by side, then selected outputs at delivery size. Check anatomy, contact, reflections, text, edges and continuity. Play motion through joins for drift, flicker, timing and sync.
+- [ ] Test the assembled export in its destination. For a reusable workflow, rerun with a different input and a failure case. For a prompt package, specify acceptance and repair instructions and disclose untested settings.
 
-## 4. Writing, Campaigns & Pitch Narratives
+## 7. Writing, names, brands and campaigns
 
-Standout copy, launch posts, essays, and pitch decks earn attention through an unmistakable point of view and concrete texture—never smooth corporate symmetry.
+- Decide who speaks to whom, what they want and what they won't say. Write a line only this speaker could utter. In fiction, give the other voice a conflicting aim. In argument, give the strongest objection space to change the conclusion.
+- Read for breath and emphasis. Vary sentence shape where the thought changes. Try ending one paragraph earlier.
+- For names, generate by sound, association and use. Test saying, spelling, remembering and hearing them over the phone. Report availability as unchecked unless verified.
+- Give the brand a behaviour that costs it something. Test recognition without the logo at the smallest size, in one colour and in an awkward service message.
+- Give each channel a different job in the same promise. Try a second instalment without repeating the first punchline.
 
-### Quarantine AI Prose Slop
-- **Banned Defaults:** Throat-clearing openers (*"In today's fast-paced world…"*), breathless empty adjectives (*"revolutionary," "seamless," "reimagined," "unlock," "elevate," "game-changer"*), faux-profound parallelism (*"It's not about X. It's about Y."* / *"No X. No Y. Just Z."*), and symmetrical 3-bullet feature summaries.
+**Floor**
+- [ ] Read aloud for stumbles. Replace the name with a rival's. Rewrite any claim they could sign unchanged. Trace claims to evidence and examples to their real or fictional context.
+- [ ] Compare executions together and alone. Can someone entering halfway recognise the speaker and find their next step?
 
-### High-Leverage Narrative Moves
-1. **Concrete Opening Anchor:** Open on a sharp physical observation, a real numbers-backed friction, or a startling contrarian thesis in sentence 1—zero warm-up paragraph.
-2. **Test of Substitution:** If a direct competitor could swap their logo onto your headline, positioning statement, or deck arc without changing a word, kill it and re-derive from a truth unique to this subject.
-3. **Rhythmic & Conceptual Contrast:** Alternate concrete granular specifics with terse structural turns; replace polite neutrality with a clear, falsifiable stance.
-4. **Show the Mechanism, Not the Claim:** Replace abstract promises (*"10× faster workflow"*) with the exact vivid scenario or artifact that makes the claim self-evident.
-5. **10-Second Comprehension & Read-Aloud Audit:** Cut filler until every sentence earns its breath; verify a cold reader grasps the premise and stakes within 10 seconds.
+## 8. Games
+
+- Prototype the repeated decision with the cheapest pieces. What changes the best move next time? Try to win by repeating one action. If that works everywhere, change the incentives.
+- Teach through a safe first encounter. Let feedback explain the consequence before raising difficulty. Tune input response, anticipation and recovery together.
+
+**Floor**
+- [ ] Play from a clean start through progress, setback, recovery and restart. Test alternative strategies, controls on target devices and any save or multiplayer paths. Check that players can tell why outcomes differ.
+
+## 9. Audio and music
+
+- Make a recognisable gesture in rhythm, timbre, pitch or space. Change one quality on its return. Map what enters, recedes and disappears before adding another layer.
+- Give competing voices different time, range or space. Compare at matched loudness. Try removing the busiest part.
+
+**Floor**
+- [ ] Listen through the actual export on intended playback systems. Check small speakers and mono where relevant. Catch masking, clipping, unintended clicks, cut tails and broken loops. Check intelligibility against the busiest passage.
+
+## 10. Decks and talks
+
+- Name the decision in the room and the objection most likely to block it. Put the strongest evidence where the objection arises. Separate what the audience reads from what the speaker adds.
+- Give a leave-behind enough context to stand alone. In a live talk, rehearse the transitions with the display blank.
+
+**Floor**
+- [ ] Read the titles in order. Inspect the exported slides at room distance. Verify chart scales, units, sources, fonts and builds. Time the talk through the ask.
+
+## 11. Objects and packaging
+
+- Trace the hand from first grip through opening, use, repair and disposal. Let a material's bend, wear or join do useful work.
+
+**Floor**
+- [ ] Check a full-scale mock-up for fit, reach, weight and legibility. Verify assembly order, tolerances, finish and production constraints. A render leaves physical fit untested.
+
+## 12. Spaces and events
+
+- Walk the route as an early guest, a late arrival and a staff member. Where do strangers hesitate, gather, participate or opt out? Design the wait and the exit.
+
+**Floor**
+- [ ] Rehearse handoffs and reset. Check sightlines, sound spill, access, capacity, bottlenecks and departure at peak load. Walk through a delay, weather change or equipment failure.
+
+## 13. Any other medium
+
+1. Where does someone meet it, for how long and with which senses?
+2. Which three properties can a maker vary? Which does everyone leave alone?
+3. Inspect a real example or material test where available. What failure would a practitioner notice before a novice?
+4. Make a small trial that pushes one property to its limit. What does the material refuse to do?
+
+**Floor**
+- [ ] Turn the likeliest failure into a test with an observable result. Repeat under the least forgiving plausible conditions. If you can only simulate it, say what still needs a real trial.
